@@ -64,6 +64,7 @@ td input,td select{padding:5px 7px;font-size:14px;border-radius:7px;min-width:56
   <div class="hrow"><div class="brand"><img src="/assets/mellah-icon.svg" alt="" width="34" height="34" style="border-radius:9px"><div class="bn">Mellah Group<small>CRM de prospection</small></div></div><div style="display:flex;gap:8px;align-items:center"><button class="btn s edit" id="saveBtn" style="background:#7FD1AE;color:#0F3D33;border:0">Sauvegarder</button><button class="btn s" id="loginBtn" style="background:rgba(255,255,255,.14);color:#fff;border:0">Connexion</button><div id="sync">Chargement…</div></div></div>
   <nav id="nav"><a href="#appels">Appels</a><a href="#pipeline">Pipeline client</a><a href="#entourage">Entourage</a><a href="#kpi">KPI</a><a href="#outils">Outils</a></nav>
 </header>
+<div id="roBar">Lecture seule : vous pouvez tout consulter, mais rien ne peut être modifié avec ce compte.</div>
 <main>
 
 <style>
@@ -231,6 +232,8 @@ td input,td select{padding:5px 7px;font-size:14px;border-radius:7px;min-width:56
 .hi{border-left:3px solid var(--brand2);padding:4px 10px;margin:8px 0;font-size:14px}.hi .d{font-size:12px;color:var(--mute)}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0F3D33;color:#fff;padding:10px 16px;border-radius:12px;z-index:60;display:none;font-weight:600;max-width:92vw}
 .ro .edit{display:none!important}
+.ro #dF input,.ro #dF select,.ro #dF textarea,.ro .rin,.ro .kin,.ro #objForm input,.ro #start input,.ro .lc select{pointer-events:none;background:transparent;border-color:transparent}
+#roBar{display:none;background:#FFF4E0;color:#7A4A00;text-align:center;font-size:13px;font-weight:600;padding:6px 10px}.ro #roBar{display:block}
 </style>
 <div id="drawer"><div class="ov" id="dOv"></div><div class="pn" id="dPn"></div></div>
 <div id="toast"></div>
@@ -297,14 +300,16 @@ function score(l){
 const timers={};let queueRows={};
 function save(path,obj){
   lsSave();
-  if(!canWrite){toast("Lecture seule : connecte-toi pour modifier");return}
+  if(blocked())return;
   queueRows[path]=obj;clearTimeout(timers.f);timers.f=setTimeout(flush,400)}
 async function flush(){const rows=Object.entries(queueRows).map(([path,data])=>({path,data,updated_at:new Date().toISOString()}));queueRows={};if(!rows.length||!sb)return;
   setSync("Enregistrement…");
   for(let i=0;i<rows.length;i+=300){const {error}=await sb.from("crm_docs").upsert(rows.slice(i,i+300));if(error){setSync("Erreur d'enregistrement");toast("Erreur d'enregistrement : "+error.message);return}}
   setSync("Enregistré")}
-function setLead(id,patch){over[id]={...(over[id]||{}),...patch,id,u:Date.now()};save("leads/"+id,over[id]);renderAll()}
-function setKpi(d,patch){kpi[d]={...(kpi[d]||{}),...patch};save("kpi/"+d,kpi[d])}
+let roWarn=0;
+function blocked(){if(canWrite)return false;if(Date.now()-roWarn>2500){toast("Lecture seule : modification impossible avec ce compte");roWarn=Date.now()}if(loaded)loadAll();return true}
+function setLead(id,patch){if(blocked())return;over[id]={...(over[id]||{}),...patch,id,u:Date.now()};save("leads/"+id,over[id]);renderAll()}
+function setKpi(d,patch){if(blocked())return;kpi[d]={...(kpi[d]||{}),...patch};save("kpi/"+d,kpi[d])}
 const setSync=t=>$("#sync").textContent=t;
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2800)}
 function applyRow(path,data,del){const i=path.indexOf("/"),col=path.slice(0,i),id=path.slice(i+1);
