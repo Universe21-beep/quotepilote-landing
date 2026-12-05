@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRM Mellah Group</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230F3D33'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3EMG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/assets/mellah-icon.svg"><link rel="x-old-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230F3D33'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3EMG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,7 @@ td input,td select{padding:5px 7px;font-size:14px;border-radius:7px;min-width:56
 .scroll{overflow-x:auto}
 </style>
 <header>
-  <div class="hrow"><div class="brand"><div class="mark">M</div><div class="bn">Mellah Group<small>CRM de prospection</small></div></div><div style="display:flex;gap:8px;align-items:center"><button class="btn s edit" id="saveBtn" style="background:#7FD1AE;color:#0F3D33;border:0">Sauvegarder</button><button class="btn s" id="loginBtn" style="background:rgba(255,255,255,.14);color:#fff;border:0">Connexion</button><div id="sync">Chargement…</div></div></div>
+  <div class="hrow"><div class="brand"><img src="/assets/mellah-icon.svg" alt="" width="34" height="34" style="border-radius:9px"><div class="bn">Mellah Group<small>CRM de prospection</small></div></div><div style="display:flex;gap:8px;align-items:center"><button class="btn s edit" id="saveBtn" style="background:#7FD1AE;color:#0F3D33;border:0">Sauvegarder</button><button class="btn s" id="loginBtn" style="background:rgba(255,255,255,.14);color:#fff;border:0">Connexion</button><div id="sync">Chargement…</div></div></div>
   <nav id="nav"><a href="#appels">Appels</a><a href="#pipeline">Pipeline client</a><a href="#entourage">Entourage</a><a href="#kpi">KPI</a><a href="#outils">Outils</a></nav>
 </header>
 <main>
@@ -234,13 +234,14 @@ td input,td select{padding:5px 7px;font-size:14px;border-radius:7px;min-width:56
 </style>
 <div id="drawer"><div class="ov" id="dOv"></div><div class="pn" id="dPn"></div></div>
 <div id="toast"></div>
-<div id="login" style="position:fixed;inset:0;z-index:70;display:none;background:rgba(5,20,15,.5);place-items:center;padding:16px">
-  <form id="lgF" class="card" style="width:min(380px,100%);background:var(--bg)">
-    <h3>Connexion</h3><p class="small mute" style="margin:4px 0 12px">Réservé à Djibril pour modifier. Sans connexion, le CRM reste consultable en lecture seule.</p>
-    <label class="small mute" for="lgE">Email</label><input id="lgE" type="email" autocomplete="username" value="djibril.mellahgroup@gmail.com">
-    <label class="small mute" for="lgP" style="display:block;margin-top:8px">Mot de passe</label><input id="lgP" type="password" autocomplete="current-password">
+<div id="login" style="position:fixed;inset:0;z-index:80;display:grid;background:light-dark(#F7F6F2,#0b1a16);place-items:center;padding:16px">
+  <form id="lgF" class="card" style="width:min(400px,100%)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><img src="/assets/mellah-icon.svg" alt="" width="40" height="40"><div class="bn" style="color:var(--ink)">Mellah Group<small style="color:var(--mute);opacity:1">CRM de prospection</small></div></div>
+    <h3>Connexion</h3><p class="small mute" style="margin:4px 0 12px">Accès réservé. Connecte-toi avec ton email et ton mot de passe.</p>
+    <label class="small mute" for="lgE">Email</label><input id="lgE" type="email" autocomplete="username" required>
+    <label class="small mute" for="lgP" style="display:block;margin-top:8px">Mot de passe</label><input id="lgP" type="password" autocomplete="current-password" required>
     <div id="lgErr" class="small" style="color:var(--red);margin-top:6px"></div>
-    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn p" type="submit">Se connecter</button><button class="btn" type="button" id="lgX">Annuler</button></div>
+    <button class="btn p" type="submit" style="width:100%;margin-top:12px" id="lgGo">Se connecter</button>
   </form>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.min.js"></script>
@@ -310,22 +311,29 @@ function applyRow(path,data,del){const i=path.indexOf("/"),col=path.slice(0,i),i
   const st={leads:over,kpi,sessions:sess,ameliorations:amel,entourage:ent}[col];
   if(st){if(del)delete st[id];else st[id]=data;return}
   if(col==="reglages"){if(id==="objectifs")objs={...DEF_OBJ,...data};if(id==="demarrage")start=data||{}}}
-function setMode(){canWrite=!!(user&&String(user.email).toLowerCase()===OWNER);document.body.classList.toggle("ro",!canWrite);$("#loginBtn").textContent=user?"Déconnexion":"Connexion";setSync(canWrite?"Synchronisé":"Lecture seule")}
+function setMode(){canWrite=!!(user&&String(user.email).toLowerCase()===OWNER);document.body.classList.toggle("ro",!canWrite);$("#loginBtn").textContent="Déconnexion";$("#login").style.display=user?"none":"grid";setSync(canWrite?"Synchronisé":"Lecture seule")}
+let loaded=false,chan=null;
+async function loadAll(){
+  over={};kpi={};sess={};amel={};ent={};
+  for(let from=0;;from+=1000){const {data,error}=await sb.from("crm_docs").select("path,data").range(from,from+999);if(error){setSync("Erreur de chargement");toast(error.message);break}for(const r of data)applyRow(r.path,r.data);if(data.length<1000)break}
+  loaded=true;ready=true;renderAll();fillSel($("#fD"),"Tous les dépts",[...new Set(leads().map(l=>l.d).filter(Boolean))].sort());
+  if(!chan)chan=sb.channel("crm").on("postgres_changes",{event:"*",schema:"public",table:"crm_docs"},p=>{const r=p.new&&p.new.path?p.new:p.old;if(!r||!r.path)return;applyRow(r.path,p.new?.data,p.eventType==="DELETE");clearTimeout(rtT);rtT=setTimeout(renderAll,300)}).subscribe();
+}
+function wipe(){over={};kpi={};sess={};amel={};ent={};loaded=false;ready=false;if(chan){sb.removeChannel(chan);chan=null}try{localStorage.removeItem(LS)}catch(e){}}
 let rtT;
 async function initDb(){
   const C=window.CRM_CONFIG||{};
-  if(!window.supabase||!C.url||!C.key||C.url.includes("A_REMPLIR")){setSync("Base non configurée");document.body.classList.add("ro");ready=true;renderAll();return}
+  if(!window.supabase||!C.url||!C.key){$("#lgErr").textContent="Base non configurée.";return}
   sb=window.supabase.createClient(C.url,C.key);
   const {data:{session}}=await sb.auth.getSession();user=session?.user||null;setMode();
-  sb.auth.onAuthStateChange((_e,ses)=>{user=ses?.user||null;setMode();renderAll()});
-  over={};kpi={};sess={};amel={};ent={};
-  for(let from=0;;from+=1000){const {data,error}=await sb.from("crm_docs").select("path,data").range(from,from+999);if(error){setSync("Erreur de chargement");toast(error.message);break}for(const r of data)applyRow(r.path,r.data);if(data.length<1000)break}
-  ready=true;renderAll();
-  sb.channel("crm").on("postgres_changes",{event:"*",schema:"public",table:"crm_docs"},p=>{const r=p.new&&p.new.path?p.new:p.old;if(!r||!r.path)return;applyRow(r.path,p.new?.data,p.eventType==="DELETE");clearTimeout(rtT);rtT=setTimeout(renderAll,300)}).subscribe();
+  if(user)await loadAll();
+  sb.auth.onAuthStateChange((ev,ses)=>{const was=!!user;user=ses?.user||null;setMode();
+    if(user&&!loaded)loadAll();
+    if(!user&&was){wipe();}
+  });
 }
-$("#loginBtn").onclick=async()=>{if(user){await sb?.auth.signOut();toast("Déconnecté");return}if(!sb){toast("Base non configurée");return}$("#login").style.display="grid";$("#lgP").focus()};
-$("#lgX").onclick=()=>$("#login").style.display="none";
-$("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await sb.auth.signInWithPassword({email:$("#lgE").value.trim(),password:$("#lgP").value});if(error){$("#lgErr").textContent="Email ou mot de passe incorrect.";return}$("#login").style.display="none";$("#lgP").value="";toast("Connecté")};
+$("#loginBtn").onclick=async()=>{await sb?.auth.signOut();wipe();toast("Déconnecté")};
+$("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";if(!sb){$("#lgErr").textContent="Base non configurée.";return}$("#lgGo").disabled=true;const {error}=await sb.auth.signInWithPassword({email:$("#lgE").value.trim(),password:$("#lgP").value});$("#lgGo").disabled=false;if(error){$("#lgErr").textContent="Email ou mot de passe incorrect.";return}$("#lgP").value="";toast("Connecté")};
 
 /* ---- file d'appels ---- */
 const OPEN=["À rappeler plus tard","Pas de réponse","À appeler"];
@@ -521,10 +529,10 @@ window.addEventListener("hashchange",route);
 function renderAll(){if(!ready)return;const srcs=[...new Set([...SOURCES,...leads().map(l=>l.src).filter(Boolean)])];if($("#fSrc").options.length-1!==srcs.length)fillSel($("#fSrc"),"Toutes les sources",srcs);renderAppels();renderPipe();renderEnt();renderKpi();renderStart()}
 ["#q","#fS","#fSrc","#fD"].forEach(s=>$(s).addEventListener("input",()=>{shown=50;renderList()}));
 $("#more").onclick=()=>{shown+=50;renderList()};$("#addLead").onclick=()=>openLead(null);
-route();lsLoad();
+route();
 fillSel($("#fS"),"Tous les états",STAGES);fillSel($("#fSrc"),"Toutes les sources",SOURCES);
 over={};kpi={};sess={};amel={};ent={};
-initDb().then(()=>fillSel($("#fD"),"Tous les dépts",[...new Set(leads().map(l=>l.d).filter(Boolean))].sort()));
+initDb();
 }
 </script>
 </body>
