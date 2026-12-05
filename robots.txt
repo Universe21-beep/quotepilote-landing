@@ -1,16 +1,21 @@
 User-agent: *
 Allow: /
+Disallow: /crm
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /crm
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /crm
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /crm
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /crm
 
 Sitemap: https://quotepilote.fr/sitemap.xml

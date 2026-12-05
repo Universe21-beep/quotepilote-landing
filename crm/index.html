@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Mellah Group</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230F3D33'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23fff' text-anchor='middle'%3EMG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: outil de travail simple, calme, pro.
+   IDEA: les 3 tableaux de la School (suivi des appels, pipeline client, tracking KPI) devenus une appli.
+   PICTURE: la carte "Prochain appel" en grand, résultat en un geste.
+   COLOUR and TYPE: charte du site (vert #0F3D33, menthe #E3F1EB, fond ivoire) ; Fraunces + Inter.
+   LAYOUT: 4 onglets, mobile d'abord. */
+:root{color-scheme:light dark;--bg:light-dark(#F7F6F2,#0b1a16);--card:light-dark(#FFFFFF,#12261f);--ink:light-dark(#1F2A27,#e6f0eb);--mute:light-dark(#5E6A66,#9fb5ab);--line:light-dark(#E3E6E1,#21392f);--brand:light-dark(#0F3D33,#7FD1AE);--brand2:light-dark(#17624F,#A7D7C5);--mint:light-dark(#E3F1EB,#173a2f);--red:light-dark(#B42318,#ff8a80);--redl:light-dark(#fbf1f0,#3a1714);--org:light-dark(#9a4a06,#ffb267);--orgl:light-dark(#fdf1e3,#382510);--blue:light-dark(#1d4ed8,#93b4ff);--bluel:light-dark(#eaf0ff,#14244a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1;text-wrap:balance;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+:focus-visible{outline:2px solid var(--brand2);outline-offset:1px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.p{background:var(--brand);color:light-dark(#fff,#0b1a16);border-color:var(--brand)}
+.btn.s{min-height:36px;padding:6px 11px;font-size:14px}
+.mute{color:var(--mute)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:20;background:light-dark(#0F3D33,#0a2a23);color:#fff;padding:10px max(4vw,14px) 0}
+.hrow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:34px;height:34px;border-radius:9px;background:#fff;color:#0F3D33;display:grid;place-items:center;font:italic 700 22px Georgia,serif}
+.bn{font-family:Fraunces,serif;font-size:20px;font-weight:700;line-height:1}.bn small{display:block;font:500 12px Inter;opacity:.7;margin-top:2px}
+@media(max-width:520px){.bn small{display:none}.bn{font-size:17px}#sync{display:none}.hrow .btn.s{padding:6px 9px;font-size:13px}}
+#sync{font-size:12px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+nav{display:flex;gap:2px;margin-top:10px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 14px;font-weight:600;font-size:14px;opacity:.72;white-space:nowrap;border-bottom:3px solid transparent}
+nav a.on{opacity:1;border-color:#7FD1AE}
+main{max-width:1180px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(15,61,51,.05)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 10px;flex-wrap:wrap}
+.sec h2{font-size:24px}.sec h3{font-size:19px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.kpi b{display:block;font-size:clamp(22px,5vw,30px);font-family:Fraunces,serif;color:var(--brand);line-height:1.15}
+.bar{height:5px;background:var(--mint);border-radius:9px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand2)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;background:var(--mint);color:var(--brand)}
+.pill.red{background:var(--redl);color:var(--red)}.pill.org{background:var(--orgl);color:var(--org)}.pill.blue{background:var(--bluel);color:var(--blue)}.pill.gray{background:light-dark(#efeee9,#1a2c26);color:var(--mute)}
+.empty{padding:16px;text-align:center;color:var(--mute);background:var(--mint);border-radius:12px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:600;white-space:nowrap;background:light-dark(#fbfaf7,#0f211b)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td input,td select{padding:5px 7px;font-size:14px;border-radius:7px;min-width:56px}
+.scroll{overflow-x:auto}
+</style>
+<header>
+  <div class="hrow"><div class="brand"><div class="mark">M</div><div class="bn">Mellah Group<small>CRM de prospection</small></div></div><div style="display:flex;gap:8px;align-items:center"><button class="btn s edit" id="saveBtn" style="background:#7FD1AE;color:#0F3D33;border:0">Sauvegarder</button><button class="btn s" id="loginBtn" style="background:rgba(255,255,255,.14);color:#fff;border:0">Connexion</button><div id="sync">Chargement…</div></div></div>
+  <nav id="nav"><a href="#appels">Appels</a><a href="#pipeline">Pipeline client</a><a href="#entourage">Entourage</a><a href="#kpi">KPI</a><a href="#outils">Outils</a></nav>
+</header>
+<main>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}}
+.next{background:light-dark(#0F3D33,#0e3329);color:#fff;border-radius:18px;padding:20px}
+.next .lab{font-size:13px;opacity:.75}
+.next h2{font-size:clamp(26px,5vw,36px);margin:4px 0 4px;color:#fff}
+.next .tel{font-size:22px;font-weight:700;color:#7FD1AE;text-decoration:none;white-space:nowrap}
+.next .meta{opacity:.85;font-size:14px;margin-top:2px}
+.next .info{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:520px){.res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res button{min-height:50px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;font-weight:600;cursor:pointer;padding:6px}
+.res button.ok{background:#7FD1AE;color:#0F3D33;border-color:#7FD1AE}.res button.ko{background:rgba(255,120,110,.2)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.next input,.next select{background:#fff;color:#1F2A27;border:0}
+.next label{font-size:12px;opacity:.8}
+.ql{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ql:last-child{border-bottom:0}.ql .n{font-weight:600}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}}
+.lr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.1fr) minmax(0,1fr);gap:10px;align-items:center;padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.lr:hover{background:var(--mint)}.lr .n{font-weight:600}.lr .m{font-size:13px;color:var(--mute)}
+@media(max-width:640px){.lr{grid-template-columns:minmax(0,1fr) auto}.lr .hm{display:none}}
+</style>
+<section class="view" id="v-appels">
+  <div id="emptyDb" class="card edit" style="display:none;background:var(--mint);margin-bottom:12px"><b>Base vide.</b> Va dans Outils → « Restaurer une sauvegarde » et choisis le fichier <b>CRM_Mellah_Group_depart.json</b> pour charger tes 674 entreprises.</div>
+  <div class="sec" style="margin-top:2px"><h2 id="hello">Aujourd'hui</h2><span class="small mute" id="goalline"></span></div>
+  <div class="kpis" id="todayKpis"></div>
+  <div class="top">
+    <div><div class="next" id="nextCard"></div><p class="small mute" style="margin:8px 2px 0">Un résultat = la fiche et tes KPI du jour se mettent à jour. « Passer » ne compte pas d'appel.</p></div>
+    <div class="card"><div class="sec" style="margin:0 0 4px"><h3>À rappeler</h3><span class="pill red" id="dueCount"></span></div><div id="dueList"></div></div>
+  </div>
+  <div class="sec"><h3>Suivi des appels</h3><button class="btn p s edit" id="addLead">+ Ajouter</button></div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Rechercher : entreprise, dirigeant, ville, numéro…">
+    <select id="fS" aria-label="État"></select><select id="fSrc" aria-label="Source"></select><select id="fD" aria-label="Département"></select>
+  </div>
+  <div class="small mute" style="margin:8px 2px" id="lcount"></div>
+  <div class="card" style="padding:0" id="list"></div>
+  <div style="text-align:center;margin-top:10px"><button class="btn" id="more">Voir plus</button></div>
+</section>
+
+<style>
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.col{background:var(--mint);border-radius:14px;padding:10px;scroll-snap-align:start;min-height:180px}
+.col h3{font:600 14px Inter;display:flex;justify-content:space-between;margin:2px 4px 10px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:8px;cursor:pointer}
+.lc .n{font-weight:600}.lc .m{font-size:13px;color:var(--mute)}
+.lc select{margin-top:8px;padding:5px 8px;font-size:14px}
+</style>
+<section class="view" id="v-pipeline">
+  <div class="sec" style="margin-top:2px"><h2>Pipeline client</h2><span class="small mute">Tes leads chauds, du RDV à la signature.</span></div>
+  <div class="board" id="board"></div>
+  <div class="sec"><h3>Tableau</h3></div>
+  <div class="card scroll" style="padding:0"><table id="tPipe"></table></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.obj{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:6px 10px;align-items:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<section class="view" id="v-entourage">
+  <div class="sec" style="margin-top:2px"><h2>Entourage</h2><button class="btn p s edit" id="addEnt">+ Contact</button></div>
+  <p class="small mute" style="margin:-4px 0 12px">Liste tes proches (20 minimum). S'ils te présentent un entrepreneur et que tu signes, ils touchent leur commission. Scripts dans l'onglet Outils.</p>
+  <div class="kpis" id="entKpis"></div>
+  <div class="card scroll" style="padding:0;margin-top:14px"><table class="stack" id="tEnt"></table></div>
+</section>
+
+<section class="view" id="v-kpi">
+  <div class="sec" style="margin-top:2px"><h2>Tracking KPI</h2><span class="small mute">Rempli automatiquement par tes appels ; corrigeable à la main.</span></div>
+  <div class="kpis" id="globalKpis"></div>
+  <div class="sec"><h3>Activité quotidienne</h3><button class="btn s edit" id="addDay">+ Jour</button></div>
+  <div class="card scroll" style="padding:0"><table id="tDaily"></table></div>
+  <div class="sec"><h3>KPI calculés</h3></div>
+  <div class="card scroll" style="padding:0"><table id="tCalc"></table></div>
+  <div class="sec"><h3>Analyse par période</h3></div>
+  <div class="card scroll" style="padding:0"><table id="tPeriod"></table></div>
+  <div class="two" style="margin-top:14px">
+    <div class="card"><h3 style="margin-bottom:10px">Objectifs</h3><div class="obj" id="objForm"></div></div>
+    <div class="card"><h3 style="margin-bottom:8px">Repères de la formation</h3>
+      <ul class="small" style="margin:0;padding-left:18px;line-height:1.7"><li>Pour 1 RDV : 15 à 25 appels décrochés</li><li>Pour 2 RDV/jour : 30 à 50 appels décrochés</li><li>Taux de décrochage moyen : 30 à 40 %</li><li>Donc 100 à 150 numéros par jour</li><li>Cibles : décrochage ≥ 30 %, conversion RDV ≥ 8 %, 50 appels max pour 1 RDV</li></ul></div>
+  </div>
+  <div class="sec"><h3>Tracking des sessions</h3><button class="btn s edit" id="addSess">+ Session</button></div>
+  <div class="card scroll" style="padding:0"><table class="stack" id="tSess"></table></div>
+  <div class="sec"><h3>Points d'amélioration</h3><button class="btn s edit" id="addAm">+ Point</button></div>
+  <div class="card scroll" style="padding:0"><table class="stack" id="tAm"></table></div>
+</section>
+
+<style>
+.tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:800px){.tools{grid-template-columns:minmax(0,1fr)}}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:#17624F}
+.chk a{color:var(--brand2)}
+.ck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 14px;font-size:14px}
+.ck h4{margin:0 0 4px;font-size:13px}.ck ul{margin:0;padding-left:16px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.calc label{font-size:12px;color:var(--mute)}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.big3 div{background:light-dark(#0F3D33,#0e3329);color:#fff;border-radius:12px;padding:10px 6px;text-align:center}
+.big3 b{display:block;font-family:Fraunces,serif;font-size:clamp(19px,4.5vw,27px);color:#7FD1AE}
+.big3 span{font-size:12px;opacity:.85}
+.script{background:var(--mint);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:14px}
+.script b{display:block;font-size:12px;color:var(--brand2)}
+</style>
+<section class="view" id="v-outils">
+  <div class="sec" style="margin-top:2px"><h2>Outils</h2></div>
+  <div class="tools">
+    <div class="card" style="grid-column:1/-1"><h3>Sauvegarde, import et export</h3>
+      <p class="small mute" style="margin:4px 0 10px">Tout s'enregistre déjà tout seul. Ces boutons te donnent une copie sur ton téléphone ou ton ordi, à ouvrir dans Excel ou Google Sheets.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn p s" id="bSave">Sauvegarde complète</button>
+        <button class="btn s" id="xLeads">Exporter les prospects</button><button class="btn s" id="xKpi">Exporter les KPI</button><button class="btn s" id="xEnt">Exporter l'entourage</button>
+        <label class="btn s edit" for="iCsv" style="display:inline-flex;align-items:center">Importer des prospects (CSV)</label><input type="file" id="iCsv" accept=".csv,text/csv" hidden>
+        <label class="btn s edit" for="iJson" style="display:inline-flex;align-items:center">Restaurer une sauvegarde</label><input type="file" id="iJson" accept=".json,application/json" hidden>
+      </div>
+      <div id="impBox" style="margin-top:10px"></div>
+      <p class="small mute" style="margin:10px 0 0">Import : un fichier CSV avec au moins une colonne « Entreprise » (ou « Nom de l'entreprise »). Colonnes reconnues : Téléphone / Numéro, Dirigeant / Contact, Mail, Site web, Ville, Dépt, Effectif / Nb de salariés, Description. Les doublons (même numéro ou même nom) sont ignorés.</p>
+    </div>
+    <div class="card"><h3>Avant de démarrer les appels</h3><p class="small mute" style="margin:4px 0 6px">Ce que Loïs demande avant le lundi 7 déc. Envoie une capture dans le groupe à chaque étape.</p><div class="chk" id="start"></div></div>
+    <div class="card">
+      <h3>Question express</h3>
+      <p class="small mute" style="margin:4px 0 0">Prospect pressé : une seule question, 5 secondes.</p>
+      <p style="font-family:Fraunces,serif;font-size:21px;color:var(--brand);margin:8px 0 14px">« Vos plannings, vous les faites sur quoi aujourd'hui ? »</p>
+      <h3>Grille de prix</h3>
+      <table style="margin-top:6px"><thead><tr><th>Agents</th><th class="r">Mise en place</th><th class="r">Par mois</th></tr></thead><tbody><tr><td>10 à 30</td><td class="r">1 500 – 2 000 €</td><td class="r">150 – 200 €</td></tr><tr><td>30 à 60</td><td class="r">2 500 – 3 500 €</td><td class="r">250 – 350 €</td></tr><tr><td>60 à 150</td><td class="r">4 500 – 5 500 €</td><td class="r">450 – 550 €</td></tr></tbody></table>
+      <p class="small mute" style="margin-bottom:0">Jamais de baisse dans une tranche : on retire des fonctions. Acompte de 50 % à la signature.</p>
+    </div>
+    <div class="card">
+      <h3>Coût de l'inaction</h3><p class="small mute" style="margin:4px 0 10px">À faire en RDV : ce que la tâche répétitive coûte au prospect.</p>
+      <div class="calc">
+        <div><label for="cCA">Chiffre d'affaires annuel (€)</label><input id="cCA" type="number" inputmode="decimal" value="400000"></div>
+        <div><label for="cH">Heures travaillées / jour</label><input id="cH" type="number" inputmode="decimal" value="10"></div>
+        <div><label for="cJ">Jours travaillés / mois</label><input id="cJ" type="number" inputmode="decimal" value="20"></div>
+        <div><label for="cT">Heures sur cette tâche / jour</label><input id="cT" type="number" inputmode="decimal" value="2"></div>
+      </div>
+      <div class="big3"><div><b id="o1">–</b><span>h perdues / mois</span></div><div><b id="o2">–</b><span>€ perdus / mois</span></div><div><b id="o3">–</b><span>€ perdus / an</span></div></div>
+      <p class="small mute" style="margin-bottom:0">Même calcul que le simulateur montré en formation (exemple de départ : 40 h, 6 667 €, 80 000 €).</p>
+    </div>
+    <div class="card"><h3>Checklist d'avant call</h3><p class="small mute" style="margin:4px 0 10px">À relire avant chaque session.</p><div class="ck"><div><h4 style="color:var(--red)">Mauvais comportements</h4><ul id="ckBad"></ul></div><div><h4 style="color:var(--brand2)">Bons comportements</h4><ul id="ckGood"></ul></div></div></div>
+    <div class="card" style="grid-column:1/-1">
+      <h3>Scripts entourage (Loïs)</h3>
+      <div class="two" style="gap:10px;margin-top:6px">
+        <div><div class="script"><b>Ami entrepreneur : pitch</b>« En ce moment j'accompagne des entreprises dans [ton secteur] pour optimiser entre 5 et 10 h de travail par semaine, en implémentant des solutions sur-mesure pour éliminer toutes les tâches répétitives du quotidien. »</div>
+        <div class="script"><b>CTA : audit offert</b>« Mon objectif c'est de comprendre si t'as des problématiques là-dessus. Du coup je propose un audit 100 % gratuit, pas de prise de tête, juste un appel de 20-30 min pour voir s'il y a quelque chose à optimiser chez toi. T'aurais un créneau cette semaine ou la semaine prochaine ? »</div></div>
+        <div><div class="script"><b>Non-entrepreneur : accroche + pitch</b>« Hé [Prénom], j'espère que tu vas bien ! Dis-moi, t'as 2 min ? Je t'appelle parce que je développe un projet en ce moment et je pensais à toi. J'accompagne des entreprises dans [ton secteur] pour leur faire gagner 5 à 10 h par semaine en automatisant les tâches répétitives. »</div>
+        <div class="script"><b>Mise en relation</b>« Je sais que t'as pas d'entreprise, mais est-ce que t'aurais dans ton entourage un ou deux contacts (indépendants, TPE, PME) à qui ça pourrait parler ? Je leur offrirais un audit gratuit, zéro engagement. »</div>
+        <div class="script"><b>Si peu réceptif : apport d'affaires</b>« Et d'ailleurs, si tu m'envoies quelqu'un et que ça débouche sur une mission, je te reverse une commission. » (jusqu'à 25 %)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#drawer{position:fixed;inset:0;z-index:50;display:none}#drawer.on{display:block}
+#drawer .ov{position:absolute;inset:0;background:rgba(5,20,15,.45)}
+#drawer .pn{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--bg);overflow-y:auto;padding:18px;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 10px}.fg .w{grid-column:1/-1}
+.fg label{font-size:12px;color:var(--mute);display:block;margin-bottom:2px}
+.hi{border-left:3px solid var(--brand2);padding:4px 10px;margin:8px 0;font-size:14px}.hi .d{font-size:12px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0F3D33;color:#fff;padding:10px 16px;border-radius:12px;z-index:60;display:none;font-weight:600;max-width:92vw}
+.ro .edit{display:none!important}
+</style>
+<div id="drawer"><div class="ov" id="dOv"></div><div class="pn" id="dPn"></div></div>
+<div id="toast"></div>
+<div id="login" style="position:fixed;inset:0;z-index:70;display:none;background:rgba(5,20,15,.5);place-items:center;padding:16px">
+  <form id="lgF" class="card" style="width:min(380px,100%);background:var(--bg)">
+    <h3>Connexion</h3><p class="small mute" style="margin:4px 0 12px">Réservé à Djibril pour modifier. Sans connexion, le CRM reste consultable en lecture seule.</p>
+    <label class="small mute" for="lgE">Email</label><input id="lgE" type="email" autocomplete="username" value="djibril.mellahgroup@gmail.com">
+    <label class="small mute" for="lgP" style="display:block;margin-top:8px">Mot de passe</label><input id="lgP" type="password" autocomplete="current-password">
+    <div id="lgErr" class="small" style="color:var(--red);margin-top:6px"></div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn p" type="submit">Se connecter</button><button class="btn" type="button" id="lgX">Annuler</button></div>
+  </form>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/crm/config.js"></script>
+
+<script>
+{
+const CALL=["À appeler","Pas de réponse","À rappeler plus tard","Envoyer un mail","Numéro incorrect","Numéro à trouver","Lead perdu","Ne pas appeler"];
+const PIPE=["Rendez-vous pris","Audit / démo fait","Devis envoyé","En attente","Signé"];
+const STAGES=[...CALL.slice(0,5),...PIPE,"Lead perdu","Numéro à trouver","Ne pas appeler"];
+const LEGACY={"Refus":"Lead perdu","Perdu":"Lead perdu","À rappeler":"À rappeler plus tard","RDV pris":"Rendez-vous pris","Hors cible":"Ne pas appeler","Démo faite":"Audit / démo fait"};
+const SOURCES=["Liste d'appels","Ancien prospect","Prospect à signal","Numéros à trouver","Entourage","Exclus","Autre"];
+const OBJ=["Déjà automatisé / fait avec l'IA","Petite structure, géré en interne","Déjà un logiciel ou un prestataire","Pas le temps","Pas intéressé","Trop cher","Barrage secrétaire","Autre"];
+const BAD=["Être susceptible","Mettre son ego en jeu","Juger","Vouloir aller trop vite","Peur de challenger","Vouloir closer","Baisser les bras","Trop émotionnel","Pas poser la question nécessaire","Parler trop vite","Peur de perdre la vente","Faire une question d'entrée de jeu","Pression externe","Supposer les choses","Peur","Énervé","Stressé","Vouloir impressionner","Vouloir closer au lieu d'aider","Faire une offre par désespoir","Être intimidé","Être agité, bouger dans tous les sens","Peur de contredire","Se sentir inférieur à son prospect","Se laisser marcher dessus","Ne pas construire la confiance","Ne pas respecter son plan","Ne pas être clair","Hésitant"];
+const GOOD=["Parler lentement","Ne pas juger","Rester curieux","Méditer (état sans pensée qui traversent ton esprit)","Pas de peur","Parler vrai, dire à son prospect ce qu'il a besoin d'entendre","Être honnête","Être calme","Poser des questions en lien avec ce qu'il a dit","Trouver le problème de son prospect","Respecter son processus","Ne pas faire d'offre si je ne trouve pas le problème","Écouter son prospect","Rentrer dans ce qui est flou","Présenter l'offre en fonction de son besoin","Chercher l'engagement, pas l'argent","Sourire, être de bonne humeur","Créer du rapport en amont","Être transparent"];
+const START=[["agenda","Google Agenda structuré : cours, révisions, famille, calls, chaque créneau avec la tâche exacte"],["crm","CRM en place (cette appli)"],["gmail","Adresse Gmail pro au nom de Mellah Group, envoyée à Loïs"],["logo","Logo d'agence, intégré au compte Google (il apparaît dans Meet)"],["site","Site / page de vente refait avec la vidéo de Sohan : on comprend tout de suite ce que tu fais"],["linkedin","LinkedIn refait sans « étudiant ». Exemples : <a href=\"https://www.linkedin.com/in/achille-plaisant-automatisation-immobilier/\">Achille</a> et <a href=\"https://www.linkedin.com/in/matteo-de-sa/\">Mattéo</a>"],["whatsapp","WhatsApp pro"],["entourage","Au moins 20 personnes listées dans l'onglet Entourage"],["fathom","Fathom installé et testé sur Google Meet"],["emelia","Warm-up des boîtes mail Emelia lancé (2-3 semaines)"],["achille","Vidéos d'Achille regardées : <a href=\"https://youtu.be/euoyoiAL2Es?si=1BKuorqGdWL1ZHna\">cold calling et R1</a>, <a href=\"https://youtu.be/hxHjNrLB6rg?si=ntPOUkOCGjt4GHOy\">« Fini le cold call »</a>"],["apollo","Leads récupérés via <a href=\"https://app.exportapollo.com/\">l'export Apollo</a>"]];
+const DEF_OBJ={cal:"djibril.mellahgroup@gmail.com",appelsJour:50,appelsSem:250,rdvJour:"",rdvSem:"",intro:45,clientsObj:3,clientsDate:"2026-12-18",clients2027:30};
+const OBJ_L={cal:"Agenda Google (adresse)",appelsJour:"Appels par jour d'appel",appelsSem:"Appels par semaine",rdvJour:"RDV à poser par jour",rdvSem:"RDV par semaine",intro:"Introspection (min/jour)",clientsObj:"Clients signés visés",clientsDate:"Avant le",clients2027:"Clients visés en 2027"};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const [y,m,d]=s.split("-").map(Number);return iso(new Date(y,m-1,d+n))};
+const pdate=s=>{if(!s)return null;const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const fdate=s=>{const d=pdate(s);return d?d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}):""};
+const sdate=s=>{const d=pdate(s);return d?d.toLocaleDateString("fr-FR"):""};
+const pct=(a,b)=>b?(100*a/b).toFixed(1).replace(".",",")+" %":"–";
+const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isNaN(n)?0:n};
+const fmt=n=>Math.round(n).toLocaleString("fr-FR");
+const dec=n=>n.toFixed(1).replace(".",",");
+
+let calOk=true,ready=false,sb=null,user=null,seed=[],over={},kpi={},sess={},amel={},ent={},objs={...DEF_OBJ},start={},canWrite=false,shown=50;
+const LS="mgcrm_vercel1";const OWNER="djibril.mellahgroup@gmail.com";
+function lsLoad(){try{const o=JSON.parse(localStorage.getItem(LS)||"{}");over=o.over||{};kpi=o.kpi||{};ent=o.ent||{};sess=o.sess||{};amel=o.amel||{};objs={...DEF_OBJ,...(o.objs||{})};start=o.start||{}}catch(e){}}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify({over,kpi,sess,amel,objs,start,ent}))}catch(e){}}
+
+function leads(){const m=new Map(seed.map(l=>[l.id,l]));for(const id in over){const o=over[id];if(o.del)m.delete(id);else m.set(id,{...(m.get(id)||{}),...o})}return [...m.values()].map(l=>LEGACY[l.s]?{...l,s:LEGACY[l.s]}:l)}
+const getLead=id=>leads().find(l=>l.id===id);
+const lastCall=l=>{const h=(l.h||[]).filter(x=>x.d);return h.length?h[h.length-1].d:""};
+
+function score(l){
+  const s=l.s;if(["Lead perdu","Signé","Ne pas appeler","Numéro à trouver"].includes(s))return 0;
+  if(l.p==="Basse")return 20;if(l.p==="Moyenne")return 60;if(l.p==="Haute")return 100;if(s==="À rappeler plus tard")return 80;
+  const e=l.e||"",t=l.t||"",k=(l.k||"")+" "+(l.cl||"");let x=s==="Pas de réponse"?5:0;
+  x+=["20-49","50-99"].includes(e)?15:["100-199","10-19"].includes(e)?8:0;
+  if(/^0[67]|\/ 0[67]/.test(t))x+=10;if(/hôtel/i.test(k))x+=10;if(/copro/i.test(k))x+=5;
+  if(/holding/i.test(l.c||""))x-=5;if(/vérifier/i.test(t))x-=3;if(/hors cible/i.test(l.k||""))x-=15;if(/fermé/i.test(l.k||""))x-=10;if(/particuliers/i.test(l.k||""))x-=10;if(/> 150/.test(l.k||""))x-=3;
+  return x}
+
+/* ---- sauvegarde (Supabase) ---- */
+const timers={};let queueRows={};
+function save(path,obj){
+  lsSave();
+  if(!canWrite){toast("Lecture seule : connecte-toi pour modifier");return}
+  queueRows[path]=obj;clearTimeout(timers.f);timers.f=setTimeout(flush,400)}
+async function flush(){const rows=Object.entries(queueRows).map(([path,data])=>({path,data,updated_at:new Date().toISOString()}));queueRows={};if(!rows.length||!sb)return;
+  setSync("Enregistrement…");
+  for(let i=0;i<rows.length;i+=300){const {error}=await sb.from("crm_docs").upsert(rows.slice(i,i+300));if(error){setSync("Erreur d'enregistrement");toast("Erreur d'enregistrement : "+error.message);return}}
+  setSync("Enregistré")}
+function setLead(id,patch){over[id]={...(over[id]||{}),...patch,id,u:Date.now()};save("leads/"+id,over[id]);renderAll()}
+function setKpi(d,patch){kpi[d]={...(kpi[d]||{}),...patch};save("kpi/"+d,kpi[d])}
+const setSync=t=>$("#sync").textContent=t;
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2800)}
+function applyRow(path,data,del){const i=path.indexOf("/"),col=path.slice(0,i),id=path.slice(i+1);
+  const st={leads:over,kpi,sessions:sess,ameliorations:amel,entourage:ent}[col];
+  if(st){if(del)delete st[id];else st[id]=data;return}
+  if(col==="reglages"){if(id==="objectifs")objs={...DEF_OBJ,...data};if(id==="demarrage")start=data||{}}}
+function setMode(){canWrite=!!(user&&String(user.email).toLowerCase()===OWNER);document.body.classList.toggle("ro",!canWrite);$("#loginBtn").textContent=user?"Déconnexion":"Connexion";setSync(canWrite?"Synchronisé":"Lecture seule")}
+let rtT;
+async function initDb(){
+  const C=window.CRM_CONFIG||{};
+  if(!window.supabase||!C.url||!C.key||C.url.includes("A_REMPLIR")){setSync("Base non configurée");document.body.classList.add("ro");ready=true;renderAll();return}
+  sb=window.supabase.createClient(C.url,C.key);
+  const {data:{session}}=await sb.auth.getSession();user=session?.user||null;setMode();
+  sb.auth.onAuthStateChange((_e,ses)=>{user=ses?.user||null;setMode();renderAll()});
+  over={};kpi={};sess={};amel={};ent={};
+  for(let from=0;;from+=1000){const {data,error}=await sb.from("crm_docs").select("path,data").range(from,from+999);if(error){setSync("Erreur de chargement");toast(error.message);break}for(const r of data)applyRow(r.path,r.data);if(data.length<1000)break}
+  ready=true;renderAll();
+  sb.channel("crm").on("postgres_changes",{event:"*",schema:"public",table:"crm_docs"},p=>{const r=p.new&&p.new.path?p.new:p.old;if(!r||!r.path)return;applyRow(r.path,p.new?.data,p.eventType==="DELETE");clearTimeout(rtT);rtT=setTimeout(renderAll,300)}).subscribe();
+}
+$("#loginBtn").onclick=async()=>{if(user){await sb?.auth.signOut();toast("Déconnecté");return}if(!sb){toast("Base non configurée");return}$("#login").style.display="grid";$("#lgP").focus()};
+$("#lgX").onclick=()=>$("#login").style.display="none";
+$("#lgF").onsubmit=async e=>{e.preventDefault();$("#lgErr").textContent="";const {error}=await sb.auth.signInWithPassword({email:$("#lgE").value.trim(),password:$("#lgP").value});if(error){$("#lgErr").textContent="Email ou mot de passe incorrect.";return}$("#login").style.display="none";$("#lgP").value="";toast("Connecté")};
+
+/* ---- file d'appels ---- */
+const OPEN=["À rappeler plus tard","Pas de réponse","À appeler"];
+function queue(){const t=today();return leads().filter(l=>l.t&&OPEN.includes(l.s)&&(!l.r||l.r<=t)&&l.src!=="Exclus").sort((a,b)=>{const ad=a.r&&a.r<=t?0:1,bd=b.r&&b.r<=t?0:1;if(ad!==bd)return ad-bd;if(!ad&&a.r!==b.r)return a.r<b.r?-1:1;return score(b)-score(a)})}
+const skipped=new Set();
+function renderNext(){
+  const q=queue().filter(l=>!skipped.has(l.id)),el=$("#nextCard");
+  if(!q.length){el.innerHTML='<div class="lab">Prochain appel</div><h2>File vide</h2><p class="meta">Plus de relance ni de numéro à appeler aujourd\'hui.</p>';return}
+  const l=q[0],tel=(l.t||"").split("/")[0].trim(),t=today(),last=(l.h||[]).slice(-1)[0];
+  const due=l.r&&l.r<=t?`<span class="pill red">Relance${l.r<t?" en retard":""} · ${esc(fdate(l.r))}</span> `:"";
+  el.innerHTML=`<div class="lab">Prochain appel · ${q.length} dans la file</div><h2>${esc(l.n)}</h2>
+  <a class="tel" href="tel:${esc(tel.replace(/\s/g,""))}">${esc(l.t)}</a>
+  <div class="meta">${due}${esc([l.c,l.e&&l.e+" sal.",l.v].filter(Boolean).join(" · "))}</div>
+  ${l.k||last?`<div class="info">${esc(l.k||"")}${last?`<div style="margin-top:${l.k?6:0}px;opacity:.85">Dernier échange${last.d?" ("+esc(fdate(last.d))+")":""} : ${esc(last.x)}</div>`:""}</div>`:""}
+  <div class="row2 edit"><div><label for="nRel">Rappel / RDV le</label><input type="date" id="nRel" value="${addDays(t,1)}"></div><div><label for="nH">À quelle heure</label><input type="time" id="nH" value="10:00"></div></div><div class="row2 edit"><div><label for="nObj">Objection principale</label><select id="nObj"><option value="">—</option>${OBJ.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>
+  <div><label for="nNote">Note</label><input id="nNote" placeholder="Facultatif"></div></div><div class="small edit" style="opacity:.8;margin-top:6px">RDV et « À rappeler plus tard » ouvrent Google Agenda avec l'événement prêt : il reste à cliquer sur Enregistrer.</div>
+  <div class="res edit"><button data-r="nr">Pas de réponse</button><button data-r="bar">Barrage secrétaire</button><button data-r="rap">À rappeler plus tard</button><button data-r="mail">Envoyer un mail</button><button data-r="ko" class="ko">Lead perdu</button><button data-r="rdv" class="ok">Rendez-vous pris</button></div>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn s" id="nOpen">Ouvrir la fiche</button><button class="btn s edit" id="nBad">Numéro incorrect</button><button class="btn s" id="nSkip">Passer</button></div>`;
+  el.querySelectorAll(".res button").forEach(b=>b.onclick=()=>logCall(l.id,b.dataset.r));
+  $("#nBad").onclick=()=>logCall(l.id,"bad");$("#nOpen").onclick=()=>openLead(l.id);$("#nSkip").onclick=()=>{skipped.add(l.id);renderNext()};
+}
+const RES={nr:["Pas de réponse","Pas de réponse",[1,0,0,0]],bar:["À rappeler plus tard","Barrage secrétaire",[1,1,0,0]],rap:["À rappeler plus tard","Décideur joint, à rappeler",[1,1,1,0]],mail:["Envoyer un mail","Décideur joint, demande un mail",[1,1,1,0]],ko:["Lead perdu","Lead perdu (refus)",[1,1,1,0]],rdv:["Rendez-vous pris","Rendez-vous pris",[1,1,1,1]],bad:["Numéro incorrect","Numéro incorrect",[1,0,0,0]]};
+function logCall(id,r){
+  const l=getLead(id),[s,lab,c]=RES[r],t=today(),date=$("#nRel")?.value||addDays(t,1),obj=$("#nObj")?.value||"",note=$("#nNote")?.value.trim()||"";
+  const patch={s,h:[...(l.h||[]),{d:t,x:[lab,obj&&"objection : "+obj,note].filter(Boolean).join(" — "),r:s}]};
+  if(obj)patch.obj=obj;
+  if(["nr","bar","rap","mail"].includes(r))patch.r=r==="nr"&&!$("#nRel")?addDays(t,1):date;
+  if(r==="rdv"){if(l.rdv1&&l.rdv1<t)patch.rdv2=date;else patch.rdv1=date;patch.r=""}
+  if(r==="ko"||r==="bad")patch.r="";
+  const k=kpi[t]||{};setKpi(t,{a:num(k.a)+c[0],dc:num(k.dc)+c[1],de:num(k.de)+c[2],rp:num(k.rp)+c[3]});
+  setLead(id,patch);toast(lab+" · "+l.n);
+  if(r==="rdv"||r==="rap"){const h=$("#nH")?.value||"10:00";addCal(id,r==="rdv"?"RDV":"Rappel",date,h,r==="rdv"?30:15)}
+}
+function addCal(id,kind,date,hour,mins){
+  const l=getLead(id);if(!l||!date)return;
+  const [H,Mi]=(hour||"10:00").split(":").map(Number),[y,mo,d]=date.split("-").map(Number),st=new Date(y,mo-1,d,H,Mi),en=new Date(y,mo-1,d,H,Mi+mins);
+  const g=x=>`${x.getFullYear()}${pad(x.getMonth()+1)}${pad(x.getDate())}T${pad(x.getHours())}${pad(x.getMinutes())}00`;
+  const desc=[l.c&&"Contact : "+l.c,l.t&&"Tél : "+l.t,l.e&&"Salariés : "+l.e,l.b&&"Besoin : "+l.b,"Ajouté depuis le CRM Mellah Group"].filter(Boolean).join("\n");
+  const u="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(kind+" · "+l.n)+"&dates="+g(st)+"/"+g(en)+"&ctz=Europe/Paris&details="+encodeURIComponent(desc)+(l.v?"&location="+encodeURIComponent(l.v):"")+(objs.cal?"&authuser="+encodeURIComponent(objs.cal):"");
+  const w=window.open(u,"_blank");if(!w)toast("Autorise les fenêtres pour ajouter à l'agenda");
+}
+
+/* ---- onglet Appels ---- */
+const cls=s=>["Lead perdu","Ne pas appeler","Numéro incorrect"].includes(s)?"red":PIPE.includes(s)?"blue":["À rappeler plus tard","Pas de réponse","Envoyer un mail"].includes(s)?"org":"gray";
+function renderAppels(){
+  const t=today(),k=kpi[t]||{},L=leads(),signed=L.filter(l=>l.s==="Signé").length;
+  const dl=pdate(objs.clientsDate),days=dl?Math.ceil((dl-pdate(t))/864e5):null;
+  $("#hello").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
+  $("#goalline").textContent=objs.clientsObj?`Objectif : ${objs.clientsObj} clients signés${days!=null?` · J-${Math.max(days,0)}`:""}`:"";
+  const box=(lab,v,o)=>`<div class="kpi"><span class="small mute">${lab}</span><b>${esc(v)}${o?`<span class="small mute" style="font-family:Inter;font-weight:500"> / ${esc(o)}</span>`:""}</b>${o?`<div class="bar"><i style="width:${Math.min(100,100*num(v)/num(o))}%"></i></div>`:""}</div>`;
+  $("#todayKpis").innerHTML=box("Appels passés",num(k.a),objs.appelsJour)+box("Décrochés",num(k.dc))+box("Décisionnaires",num(k.de))+box("RDV posés",num(k.rp),objs.rdvJour)+box("Clients signés",signed,objs.clientsObj);
+  const due=L.filter(l=>l.r&&l.r<=t&&![...PIPE,"Lead perdu","Ne pas appeler"].includes(l.s)).sort((a,b)=>a.r<b.r?-1:1);
+  $("#dueCount").textContent=due.length||"";
+  $("#dueList").innerHTML=due.length?due.slice(0,8).map(l=>`<div class="ql" data-id="${esc(l.id)}"><div><div class="n">${esc(l.n)}</div><div class="small mute">${esc(l.s)} · ${esc(l.t||"pas de numéro")}</div></div><span class="pill ${l.r<t?"red":"org"}">${esc(fdate(l.r))}</span></div>`).join("")+(due.length>8?`<div class="small mute" style="padding-top:8px">+ ${due.length-8} autres : ils passent en premier dans la file.</div>`:""):'<div class="empty">Aucun rappel dû aujourd\'hui.</div>';
+  document.querySelectorAll("#dueList .ql").forEach(e=>e.onclick=()=>openLead(e.dataset.id));
+  renderNext();renderList();
+  const eb=$("#emptyDb");if(eb)eb.style.display=L.length?"none":"block";
+}
+function fillSel(el,label,arr){const v=el.value;el.innerHTML=`<option value="">${label}</option>`+arr.map(x=>`<option>${esc(x)}</option>`).join("");el.value=v}
+function renderList(){
+  const L=leads(),q=$("#q").value.trim().toLowerCase(),fs=$("#fS").value,fsrc=$("#fSrc").value,fd=$("#fD").value;
+  const entN=Object.values(ent).filter(e=>!e.del).length;
+  let r=L.filter(l=>(!fs||l.s===fs)&&(!fsrc||l.src===fsrc)&&(!fd||l.d===fd)&&(!q||[l.n,l.c,l.v,l.t,l.k,l.b].join(" ").toLowerCase().includes(q))).sort((a,b)=>score(b)-score(a)||a.n.localeCompare(b.n,"fr"));
+  $("#lcount").textContent=`${r.length} entreprise${r.length>1?"s":""} · Entourage : ${entN} / 20`;
+  $("#list").innerHTML=r.slice(0,shown).map(l=>{const lc=lastCall(l);return `<div class="lr" data-id="${esc(l.id)}"><div><div class="n">${esc(l.n)}</div><div class="m">${esc([l.c,l.t].filter(Boolean).join(" · "))}</div></div><div class="hm m">${esc(l.v)}${l.e?" · "+esc(l.e)+" sal.":""}${lc?"<br>Dernier appel : "+esc(sdate(lc)):""}</div><div><span class="pill ${cls(l.s)}">${esc(l.s)}</span>${l.r?`<div class="m">Rappel : ${esc(fdate(l.r))}</div>`:""}</div></div>`}).join("")||'<div class="empty">Aucun résultat.</div>';
+  $("#more").style.display=r.length>shown?"":"none";
+  document.querySelectorAll("#list .lr").forEach(e=>e.onclick=()=>openLead(e.dataset.id));
+}
+
+/* ---- pipeline ---- */
+function renderPipe(){
+  const L=leads();
+  $("#board").innerHTML=PIPE.map(s=>{const it=L.filter(l=>l.s===s);return `<div class="col"><h3><span>${esc(s)}</span><span class="pill">${it.length}</span></h3>${it.map(l=>`<div class="lc" data-id="${esc(l.id)}"><div class="n">${esc(l.n)}</div><div class="m">${esc([l.c,l.e&&l.e+" sal."].filter(Boolean).join(" · "))}</div>${l.m?`<div class="m" style="color:var(--brand2);font-weight:600">${esc(l.m)}</div>`:""}${l.r?`<div class="m">Relance : ${esc(fdate(l.r))}</div>`:""}<select class="edit" data-id="${esc(l.id)}" aria-label="Étape">${STAGES.map(x=>`<option${x===l.s?" selected":""}>${esc(x)}</option>`).join("")}</select></div>`).join("")||'<div class="small mute" style="padding:4px">Vide</div>'}</div>`}).join("");
+  document.querySelectorAll("#board .lc").forEach(e=>e.onclick=ev=>{if(ev.target.tagName!=="SELECT")openLead(e.dataset.id)});
+  document.querySelectorAll("#board select").forEach(e=>e.onchange=()=>setLead(e.dataset.id,{s:e.value}));
+  const hot=L.filter(l=>PIPE.includes(l.s)||(l.s==="Lead perdu"&&(l.rdv1||l.m))).sort((a,b)=>PIPE.indexOf(a.s)-PIPE.indexOf(b.s));
+  $("#tPipe").innerHTML=`<thead><tr><th>Entreprise</th><th>Contact</th><th class="r">Nb de salariés</th><th>Mail</th><th>Tél</th><th>Date du 1er RDV</th><th>Date du 2e RDV</th><th>Besoin</th><th>État</th><th>Remarques</th></tr></thead><tbody>${hot.map(l=>`<tr data-id="${esc(l.id)}" style="cursor:pointer"><td><b>${esc(l.n)}</b></td><td>${esc(l.c)}</td><td class="r">${esc(l.e)}</td><td>${esc(l.em)}</td><td style="white-space:nowrap">${esc(l.t)}</td><td>${esc(sdate(l.rdv1))}</td><td>${esc(sdate(l.rdv2))}</td><td style="min-width:220px">${esc(l.b)}</td><td><span class="pill ${cls(l.s)}">${esc(l.s)}</span></td><td style="min-width:180px">${esc(l.rq||l.m||"")}</td></tr>`).join("")||'<tr><td colspan="10" class="mute">Aucun lead chaud pour l\'instant.</td></tr>'}</tbody>`;
+  document.querySelectorAll("#tPipe tr[data-id]").forEach(e=>e.onclick=()=>openLead(e.dataset.id));
+}
+
+/* ---- fiche ---- */
+const F=[["n","Nom de l'entreprise","w"],["c","Nom du dirigeant / contact"],["t","Numéro"],["em","Mail"],["w","Site web"],["e","Nb de salariés"],["v","Ville"],["s","État","sel",STAGES],["r","Prochain rappel","date"],["obj","Objection principale"],["rdv1","Date du 1er RDV","date"],["rdv2","Date du 2e RDV","date"],["m","Montant / devis"],["b","Besoin","ta"],["k","Description","ta"],["rq","Remarques","ta"],["src","Source","sel",SOURCES],["rel","Entourage : relation","sel",["","Entrepreneur","Non-entrepreneur"]],["d","Dépt"],["p","Priorité","sel",["","Haute","Moyenne","Basse"]]];
+function openLead(id){
+  const isNew=!id,l=isNew?{id:"U"+Date.now().toString(36),n:"",s:"À appeler",src:"Autre",h:[]}:getLead(id);
+  const lc=lastCall(l);
+  $("#dPn").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 style="font-size:24px">${isNew?"Ajouter une entreprise":esc(l.n)}</h2><button class="btn s" id="dX">Fermer</button></div>
+  <p class="small mute" style="margin:4px 0 12px">${isNew?"Pour un contact de l'entourage, choisis la source « Entourage ».":`${esc(l.src||"")}${lc?" · dernier appel le "+esc(sdate(lc)):""} · score ${score(l)}`}</p>
+  <form class="fg" id="dF">${F.map(([k,lab,t,o])=>{const v=l[k]??"",w=(t==="w"||t==="ta")?' class="w"':"";
+    const inp=t==="sel"?`<select id="f_${k}" name="${k}">${o.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select>`:t==="ta"?`<textarea id="f_${k}" name="${k}" rows="2">${esc(v)}</textarea>`:`<input id="f_${k}" name="${k}"${t==="date"?' type="date"':""} value="${esc(v)}">`;
+    return `<div${w}><label for="f_${k}">${lab}</label>${inp}</div>`}).join("")}
+  ${!isNew&&calOk?`<div class="w edit" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><div style="flex:1"><label for="cHour">Heure pour l'agenda</label><input type="time" id="cHour" value="10:00"></div><button class="btn s" type="button" id="cR1">RDV 1 → Agenda</button><button class="btn s" type="button" id="cR2">RDV 2 → Agenda</button><button class="btn s" type="button" id="cRel">Rappel → Agenda</button></div>`:""}
+  <div class="w edit" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px"><button class="btn p" type="submit">Enregistrer</button>${isNew?"":'<button class="btn" type="button" id="dDel">Supprimer</button>'}</div></form>
+  ${isNew?"":`<div class="sec"><h3>Historique</h3></div><div class="edit" style="display:flex;gap:8px"><input id="hX" placeholder="Ajouter une note d'appel"><button class="btn s" id="hAdd" type="button">Ajouter</button></div>
+  ${(l.h||[]).slice().reverse().map(h=>`<div class="hi"><div class="d">${esc(h.d?fdate(h.d):"Date inconnue")}${h.r?" · "+esc(h.r):""}</div>${esc(h.x)}</div>`).join("")||'<p class="small mute">Aucun échange noté.</p>'}`}`;
+  $("#drawer").classList.add("on");$("#dX").onclick=closeD;
+  $("#dF").onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),patch={};for(const [k] of F)patch[k]=fd.get(k)??"";if(!patch.n.trim()){toast("Le nom de l'entreprise est obligatoire");return}if(isNew){patch.h=[];patch.created=today()}setLead(l.id,patch);toast("Enregistré");closeD()};
+  const del=$("#dDel");if(del)del.onclick=()=>{if(del.dataset.c){setLead(l.id,{del:true});closeD();toast("Supprimé")}else{del.dataset.c=1;del.textContent="Confirmer la suppression"}};
+  [["#cR1","rdv1","RDV",30],["#cR2","rdv2","RDV",30],["#cRel","r","Rappel",15]].forEach(([b,f,k,m])=>{const e=$(b);if(e)e.onclick=()=>{const d=$("#f_"+f).value;if(!d){toast("Mets d'abord une date");return}addCal(l.id,k,d,$("#cHour").value||"10:00",m)}});
+  const ha=$("#hAdd");if(ha)ha.onclick=()=>{const x=$("#hX").value.trim();if(!x)return;setLead(l.id,{h:[...(l.h||[]),{d:today(),x,r:l.s}]});openLead(l.id)};
+}
+function closeD(){$("#drawer").classList.remove("on")}
+$("#dOv").onclick=closeD;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeD()});
+
+/* ---- KPI ---- */
+const KF=[["a","Appels passés"],["dc","Appels décrochés"],["de","Décisionnaire atteint"],["rp","RDV posés"],["rpr","RDV présents"],["s1","Session 1 (min)"],["s2","Session 2 (min)"],["s3","Session 3 (min)"],["intro","Temps introspection"]];
+function renderKpi(){
+  const days=Object.keys(kpi).sort().reverse(),dis=canWrite?"":" disabled";
+  $("#tDaily").innerHTML=`<thead><tr><th>Date</th><th>Jour</th>${KF.map(f=>`<th class="r">${f[1]}</th>`).join("")}<th class="r">Temps total call</th><th>Notes session</th></tr></thead><tbody>${days.map(d=>{const k=kpi[d];return `<tr><td>${esc(sdate(d))}</td><td>${esc(pdate(d).toLocaleDateString("fr-FR",{weekday:"long"}))}</td>${KF.map(f=>`<td class="r"><input class="kin" data-d="${d}" data-f="${f[0]}" inputmode="numeric" value="${esc(k[f[0]]??"")}" aria-label="${f[1]}"${dis}></td>`).join("")}<td class="r">${num(k.s1)+num(k.s2)+num(k.s3)}</td><td><input class="kin" data-d="${d}" data-f="notes" value="${esc(k.notes??"")}" style="min-width:170px" aria-label="Notes"${dis}></td></tr>`}).join("")||`<tr><td colspan="13" class="mute">Rien encore : ton premier appel noté crée la journée.</td></tr>`}</tbody>`;
+  document.querySelectorAll(".kin").forEach(i=>i.onchange=()=>{setKpi(i.dataset.d,{[i.dataset.f]:i.dataset.f==="notes"?i.value:num(i.value)});renderAll()});
+  const oa=num(objs.appelsJour),orp=num(objs.rdvJour);
+  $("#tCalc").innerHTML=`<thead><tr><th>Date</th><th class="r">Taux décrochage</th><th class="r">Taux contact décisionnaire</th><th class="r">Taux conversion RDV</th><th class="r">Taux présence RDV</th><th class="r">Taux conversion global</th><th class="r">Appels pour 1 RDV</th><th class="r">Écart obj. appels</th><th class="r">Écart obj. RDV</th><th class="r">% obj. appels</th><th class="r">% obj. RDV</th></tr></thead><tbody>${days.map(d=>{const k=kpi[d],a=num(k.a),dc=num(k.dc),de=num(k.de),rp=num(k.rp),pr=num(k.rpr);return `<tr><td>${esc(sdate(d))}</td><td class="r">${pct(dc,a)}</td><td class="r">${pct(de,dc)}</td><td class="r">${pct(rp,de)}</td><td class="r">${pct(pr,rp)}</td><td class="r">${pct(rp,a)}</td><td class="r">${rp?dec(a/rp):"–"}</td><td class="r">${oa?a-oa:"–"}</td><td class="r">${orp?rp-orp:"–"}</td><td class="r">${pct(a,oa)}</td><td class="r">${pct(rp,orp)}</td></tr>`}).join("")}</tbody>`;
+  const grp=fn=>{const g={};for(const d of days)(g[fn(d)]=g[fn(d)]||[]).push(kpi[d]);return g};
+  const wk=d=>addDays(d,-((pdate(d).getDay()+6)%7));
+  const row=(lab,arr)=>{const s=f=>arr.reduce((t,k)=>t+num(k[f]),0),a=s("a"),n=arr.filter(k=>num(k.a)>0).length||1;return `<tr><td>${lab}</td><td class="r">${a}</td><td class="r">${s("dc")}</td><td class="r">${s("de")}</td><td class="r">${s("rp")}</td><td class="r">${s("rpr")}</td><td class="r">${dec(a/n)}</td><td class="r">${dec(s("rp")/n)}</td><td class="r">${pct(s("rp"),a)}</td></tr>`};
+  const W=grp(wk),M=grp(d=>d.slice(0,7));
+  $("#tPeriod").innerHTML=`<thead><tr><th>Période</th><th class="r">Total appels</th><th class="r">Total décrochés</th><th class="r">Total décisionnaires</th><th class="r">Total RDV posés</th><th class="r">Total RDV présents</th><th class="r">Moy. appels/jour</th><th class="r">Moy. RDV/jour</th><th class="r">Taux conversion</th></tr></thead><tbody>${Object.keys(W).sort().reverse().map(w=>row("Semaine du "+esc(pdate(w).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})),W[w])).join("")}${Object.keys(M).sort().reverse().map(m=>row(esc(pdate(m+"-01").toLocaleDateString("fr-FR",{month:"long",year:"numeric"})),M[m])).join("")}</tbody>`;
+  const all=days.map(d=>kpi[d]),S=f=>all.reduce((t,k)=>t+num(k[f]),0),A=S("a"),DC=S("dc"),DE=S("de"),RP=S("rp"),PR=S("rpr");
+  const g=(l,v,sub)=>`<div class="kpi"><span class="small mute">${l}</span><b>${v}</b>${sub?`<span class="small mute">${sub}</span>`:""}</div>`;
+  $("#globalKpis").innerHTML=g("Moy. taux décrochage",pct(DC,A),"repère 30-40 %")+g("Moy. contact décisionnaire",pct(DE,DC))+g("Moy. conversion RDV",pct(RP,DE),"cible ≥ 8 %")+g("Moy. présence RDV",pct(PR,RP))+g("Moy. appels pour 1 RDV",RP?dec(A/RP):"–","max 50");
+  $("#objForm").innerHTML=Object.keys(DEF_OBJ).map(k=>`<label for="o_${k}" class="small">${OBJ_L[k]}</label><input id="o_${k}" data-k="${k}"${k==="clientsDate"?' type="date"':k==="cal"?' type="email"':' inputmode="numeric"'} value="${esc(objs[k]??"")}"${dis}>`).join("")+`<p class="small mute" style="grid-column:1/-1;margin:4px 0 0">Départ : ~250 appels/semaine sur 5 jours d'appel, 3 clients avant le 18 déc., 30 clients en 2027. RDV visés : à fixer.</p>`;
+  document.querySelectorAll("#objForm input").forEach(i=>i.onchange=()=>{objs[i.dataset.k]=i.type==="date"||i.type==="email"||i.value===""?i.value:num(i.value);save("reglages/objectifs",objs);renderAll()});
+  rows("#tSess",sess,"sessions",[["date","Date","date"],["n","Session"],["deb","Heure début"],["fin","Heure fin"],["dur","Durée réelle (min)"],["nb","Nb appels"],["ck","Checklist pré-call","yn"],["art","Articulation","yn"],["jt","Respect journée type","yn"]]);
+  rows("#tAm",amel,"ameliorations",[["date","Date","date"],["zone","Zone travaillée","sel",["","Accroche","Découverte","Objections","Closing","Barrage"]],["pf","Point faible identifié"],["act","Action corrective"],["test","Call test"],["res","Résultat obtenu"],["val","Validation","sel",["","En cours","OK","Validé"]]]);
+}
+function rows(sel,store,col,cols,extra,extraLab){
+  const dis=canWrite?"":" disabled",ids=Object.keys(store).filter(i=>!store[i].del).sort((a,b)=>(store[b].date||"")<(store[a].date||"")?-1:1);
+  const ids2=col==="entourage"?Object.keys(store).filter(i=>!store[i].del).sort():ids;
+  $(sel).innerHTML=`<thead><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}${extra?`<th class="r">${extraLab}</th>`:""}<th></th></tr></thead><tbody>${ids2.map(id=>`<tr>${cols.map(([k,lab,t,o])=>{const v=store[id][k]??"",opts=t==="yn"?["","Oui","Non"]:o;return `<td>${opts?`<select class="rin" data-id="${id}" data-k="${k}" aria-label="${lab}"${dis}>${opts.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")}</select>`:`<input class="rin" data-id="${id}" data-k="${k}"${t==="date"?' type="date"':""} value="${esc(v)}" aria-label="${lab}"${dis}>`}</td>`}).join("")}${extra?`<td class="r" data-l="${extraLab}">${esc(extra(id))}</td>`:""}<td><button class="btn s edit rdel" data-id="${id}" aria-label="Supprimer la ligne">×</button></td></tr>`).join("")||`<tr><td colspan="${cols.length+2}" class="mute">${col==="entourage"?"Vide pour l'instant : ajoute ton premier contact.":"Rien pour l'instant."}</td></tr>`}</tbody>`;
+  document.querySelectorAll(sel+" .rin").forEach(i=>i.onchange=()=>{store[i.dataset.id]={...store[i.dataset.id],[i.dataset.k]:i.value};save(col+"/"+i.dataset.id,store[i.dataset.id]);if(col==="entourage")renderEnt()});
+  document.querySelectorAll(sel+" .rdel").forEach(b=>b.onclick=()=>{store[b.dataset.id]={...store[b.dataset.id],del:true};save(col+"/"+b.dataset.id,store[b.dataset.id]);col==="entourage"?renderEnt():renderKpi()});
+}
+$("#addDay").onclick=()=>{let d=today();while(kpi[d])d=addDays(d,-1);setKpi(d,{a:0});renderAll()};
+$("#addSess").onclick=()=>{const id="s"+Date.now().toString(36);sess[id]={date:today(),n:"Session "+(Object.values(sess).filter(s=>s.date===today()&&!s.del).length+1)};save("sessions/"+id,sess[id]);renderKpi()};
+$("#addAm").onclick=()=>{const id="a"+Date.now().toString(36);amel[id]={date:today()};save("ameliorations/"+id,amel[id]);renderKpi()};
+
+/* ---- entourage ---- */
+const ENT_S=["","À contacter","Contacté","Intéressé : va me présenter quelqu'un","Contact présenté","Client signé","Pas intéressé"];
+function renderEnt(){
+  const list=Object.values(ent).filter(e=>!e.del),due=list.reduce((t,e)=>t+num(e.mt)*num(e.pc||20)/100,0);
+  const box=(l,v,o)=>`<div class="kpi"><span class="small mute">${l}</span><b>${v}${o?`<span class="small mute" style="font-family:Inter;font-weight:500"> / ${o}</span>`:""}</b>${o?`<div class="bar"><i style="width:${Math.min(100,100*num(v)/o)}%"></i></div>`:""}</div>`;
+  $("#entKpis").innerHTML=box("Contacts listés",list.length,20)+box("Contactés",list.filter(e=>e.st&&e.st!=="À contacter").length)+box("Contacts présentés",list.filter(e=>["Contact présenté","Client signé"].includes(e.st)).length)+box("Clients signés",list.filter(e=>e.st==="Client signé").length)+box("Commissions dues",fmt(due)+" €");
+  rows("#tEnt",ent,"entourage",[["nom","Nom"],["tel","Téléphone"],["rel","Relation","sel",["","Entrepreneur","Non-entrepreneur"]],["qui","Qui il peut me présenter"],["st","Statut","sel",ENT_S],["dc","Date de contact","date"],["rap","Prochaine relance","date"],["pc","Commission (%)"],["mt","Montant signé (€)"],["nt","Notes"]],(id)=>{const e=ent[id];return e.mt?fmt(num(e.mt)*num(e.pc||20)/100)+" €":""},"Commission due");
+}
+$("#addEnt").onclick=()=>{const id="e"+Date.now().toString(36);ent[id]={st:"À contacter",pc:"20",date:""};save("entourage/"+id,ent[id]);renderEnt()};
+
+/* ---- sauvegarde / import / export ---- */
+const csvCell=v=>{v=String(v??"");return /[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const toCsv=(head,rowsArr)=>"\ufeff"+[head,...rowsArr].map(r=>r.map(csvCell).join(";")).join("\r\n");
+function give(name,data,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Fichier téléchargé : "+name)}
+const stamp=()=>today()+"_"+pad(new Date().getHours())+"h"+pad(new Date().getMinutes());
+function backup(){give(`CRM_Mellah_Group_sauvegarde_${stamp()}.json`,JSON.stringify({app:"crm-mellah-group",date:new Date().toISOString(),leads:leads(),kpi,sess,amel,ent,objs,start},null,1),"application/json")}
+$("#saveBtn").onclick=backup;$("#bSave").onclick=backup;
+$("#xLeads").onclick=()=>{const L=leads();give(`Prospects_${today()}.csv`,toCsv(["Entreprise","Contact","Téléphone","Mail","Site web","Nb de salariés","Ville","Dépt","État","Prochain rappel","Dernier appel","Objection principale","Date du 1er RDV","Date du 2e RDV","Besoin","Montant","Description","Remarques","Source","Historique"],L.map(l=>[l.n,l.c,l.t,l.em,l.w,l.e,l.v,l.d,l.s,sdate(l.r),sdate(lastCall(l)),l.obj,sdate(l.rdv1),sdate(l.rdv2),l.b,l.m,l.k,l.rq,l.src,(l.h||[]).map(h=>(h.d?sdate(h.d)+" : ":"")+h.x).join(" | ")])),"text/csv")};
+$("#xKpi").onclick=()=>{const d=Object.keys(kpi).sort();give(`KPI_${today()}.csv`,toCsv(["Date","Appels passés","Décrochés","Décisionnaires","RDV posés","RDV présents","Session 1","Session 2","Session 3","Introspection","Notes"],d.map(x=>{const k=kpi[x];return [sdate(x),k.a,k.dc,k.de,k.rp,k.rpr,k.s1,k.s2,k.s3,k.intro,k.notes]})),"text/csv")};
+$("#xEnt").onclick=()=>{const E=Object.values(ent).filter(e=>!e.del);give(`Entourage_${today()}.csv`,toCsv(["Nom","Téléphone","Relation","Qui il peut présenter","Statut","Date de contact","Prochaine relance","Commission %","Montant signé","Commission due","Notes"],E.map(e=>[e.nom,e.tel,e.rel,e.qui,e.st,sdate(e.dc),sdate(e.rap),e.pc,e.mt,e.mt?Math.round(num(e.mt)*num(e.pc||20)/100):"",e.nt])),"text/csv")};
+function parseCsv(t){t=t.replace(/^\ufeff/,"");const sep=(t.split("\n")[0].match(/;/g)||[]).length>=(t.split("\n")[0].match(/,/g)||[]).length?";":",";const out=[];let row=[],cur="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}else if(c==='"')q=true;else if(c===sep){row.push(cur);cur=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(cur);out.push(row);row=[];cur=""}else cur+=c}
+  if(cur||row.length){row.push(cur);out.push(row)}return out.filter(r=>r.some(x=>x.trim()))}
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");
+const digits=s=>String(s||"").replace(/\D/g,"").slice(-9);
+const MAPH={n:["entreprise","nomdelentreprise","societe","company","raisonsociale","nom"],t:["telephone","tel","numero","phone","portable"],c:["dirigeant","contact","nomdudirigeant","gerant"],em:["mail","email","adressemail"],w:["siteweb","site","website"],v:["ville","city","commune"],d:["dept","departement"],e:["effectif","nbdesalaries","salaries","taille"],k:["description","infos","notes","asavoir"]};
+let pending=[];
+$("#iCsv").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const R=parseCsv(await f.text());if(R.length<2){toast("Fichier vide");return}
+  const head=R[0].map(norm),idx={};for(const k in MAPH){const i=head.findIndex(h=>MAPH[k].includes(h));if(i>=0)idx[k]=i}
+  if(idx.n==null){$("#impBox").innerHTML='<div class="empty">Colonne « Entreprise » introuvable dans ce fichier.</div>';return}
+  const L=leads(),tels=new Set(L.map(l=>digits(l.t)).filter(x=>x.length===9)),names=new Set(L.map(l=>norm(l.n)));let dup=0;pending=[];
+  for(const r of R.slice(1)){const o={};for(const k in idx)o[k]=(r[idx[k]]||"").trim();if(!o.n)continue;const dg=digits(o.t);if(names.has(norm(o.n))||(dg.length===9&&tels.has(dg))){dup++;continue}names.add(norm(o.n));if(dg.length===9)tels.add(dg);pending.push(o)}
+  $("#impBox").innerHTML=`<div class="card" style="background:var(--mint)"><b>${pending.length} nouvelle${pending.length>1?"s":""} entreprise${pending.length>1?"s":""}</b> à ajouter · ${dup} doublon${dup>1?"s":""} ignoré${dup>1?"s":""}.<div style="display:flex;gap:8px;margin-top:8px"><input id="impSrc" value="${esc(f.name.replace(/\.csv$/i,""))}" aria-label="Nom de la source" style="max-width:260px"><button class="btn p s" id="impGo"${pending.length?"":" disabled"}>Ajouter</button><button class="btn s" id="impNo">Annuler</button></div><div class="small mute" style="margin-top:4px">Le champ sert de nom de source, pour les retrouver avec le filtre.</div></div>`;
+  $("#impNo").onclick=()=>{pending=[];$("#impBox").innerHTML=""};
+  $("#impGo").onclick=()=>{const src=$("#impSrc").value.trim()||"Import";if(!SOURCES.includes(src))SOURCES.splice(SOURCES.length-1,0,src);const t0=Date.now().toString(36);
+    pending.forEach((o,i)=>{const id="I"+t0+i;over[id]={id,...o,s:o.t?"À appeler":"Numéro à trouver",src,h:[],created:today(),u:Date.now()};save("leads/"+id,over[id])});
+    toast(pending.length+" entreprises ajoutées");pending=[];$("#impBox").innerHTML="";fillSel($("#fSrc"),"Toutes les sources",SOURCES);renderAll()}};
+$("#iJson").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;let b;try{b=JSON.parse(await f.text())}catch(x){toast("Fichier illisible");return}
+  if(b.app!=="crm-mellah-group"){toast("Ce n'est pas une sauvegarde du CRM");return}
+  $("#impBox").innerHTML=`<div class="card" style="background:var(--redl)"><b>Restaurer la sauvegarde du ${esc(new Date(b.date).toLocaleString("fr-FR"))} ?</b><div class="small">Les fiches, KPI, sessions et contacts de la sauvegarde remplacent ceux qui ont le même identifiant. Ce qui a été ajouté depuis est gardé.</div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn p s" id="rsGo">Oui, restaurer</button><button class="btn s" id="rsNo">Annuler</button></div></div>`;
+  $("#rsNo").onclick=()=>$("#impBox").innerHTML="";
+  $("#rsGo").onclick=()=>{for(const l of b.leads||[]){over[l.id]={...l,u:Date.now()};save("leads/"+l.id,over[l.id])}
+    for(const [store,col,src] of [[kpi,"kpi",b.kpi],[sess,"sessions",b.sess],[amel,"ameliorations",b.amel],[ent,"entourage",b.ent]])for(const k in (src||{})){store[k]=src[k];save(col+"/"+k,src[k])}
+    if(b.objs){objs={...DEF_OBJ,...b.objs};save("reglages/objectifs",objs)}if(b.start){start=b.start;save("reglages/demarrage",start)}
+    $("#impBox").innerHTML="";toast("Sauvegarde restaurée");renderAll()}};
+
+/* ---- outils ---- */
+function renderStart(){const done=START.filter(([k])=>start[k]).length;$("#start").innerHTML=`<div class="bar" style="margin:4px 0 8px"><i style="width:${100*done/START.length}%"></i></div><div class="small mute">${done} / ${START.length} fait</div>`+START.map(([k,lab])=>`<label><input type="checkbox" data-k="${k}"${start[k]?" checked":""}${canWrite?"":" disabled"}><span>${lab}</span></label>`).join("");
+  document.querySelectorAll("#start input").forEach(i=>i.onchange=()=>{start={...start,[i.dataset.k]:i.checked};save("reglages/demarrage",start);renderStart()})}
+$("#ckBad").innerHTML=BAD.map(x=>`<li>${esc(x)}</li>`).join("");$("#ckGood").innerHTML=GOOD.map(x=>`<li>${esc(x)}</li>`).join("");
+function calc(){const ca=num($("#cCA").value),h=num($("#cH").value),j=num($("#cJ").value),t=num($("#cT").value),hp=t*j,cm=h&&j?ca/12/(h*j)*hp:0;$("#o1").textContent=fmt(hp);$("#o2").textContent=fmt(cm);$("#o3").textContent=fmt(cm*12)}
+["#cCA","#cH","#cJ","#cT"].forEach(s=>$(s).oninput=calc);calc();
+
+/* ---- démarrage ---- */
+const VIEWS=["appels","pipeline","entourage","kpi","outils"];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:"appels";VIEWS.forEach(x=>$("#v-"+x).classList.toggle("on",x===v));document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+v))}
+window.addEventListener("hashchange",route);
+function renderAll(){if(!ready)return;const srcs=[...new Set([...SOURCES,...leads().map(l=>l.src).filter(Boolean)])];if($("#fSrc").options.length-1!==srcs.length)fillSel($("#fSrc"),"Toutes les sources",srcs);renderAppels();renderPipe();renderEnt();renderKpi();renderStart()}
+["#q","#fS","#fSrc","#fD"].forEach(s=>$(s).addEventListener("input",()=>{shown=50;renderList()}));
+$("#more").onclick=()=>{shown+=50;renderList()};$("#addLead").onclick=()=>openLead(null);
+route();lsLoad();
+fillSel($("#fS"),"Tous les états",STAGES);fillSel($("#fSrc"),"Toutes les sources",SOURCES);
+over={};kpi={};sess={};amel={};ent={};
+initDb().then(()=>fillSel($("#fD"),"Tous les dépts",[...new Set(leads().map(l=>l.d).filter(Boolean))].sort()));
+}
+</script>
+</body>
+</html>
