@@ -27,6 +27,28 @@
   ],
   "redirects": [
     {
+      "source": "/((?!crm|assets).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "quotepilote.fr"
+        }
+      ],
+      "destination": "https://mellahgroup.fr/$1",
+      "permanent": true
+    },
+    {
+      "source": "/((?!crm|assets).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.quotepilote.fr"
+        }
+      ],
+      "destination": "https://mellahgroup.fr/$1",
+      "permanent": true
+    },
+    {
       "source": "/logiciel-devis-nettoyage-canape",
       "destination": "/",
       "permanent": true

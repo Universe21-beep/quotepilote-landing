@@ -18,4 +18,4 @@ User-agent: PerplexityBot
 Allow: /
 Disallow: /crm
 
-Sitemap: https://quotepilote.fr/sitemap.xml
+Sitemap: https://mellahgroup.fr/sitemap.xml
