@@ -297,7 +297,7 @@ figcaption b{color:var(--ink);font-weight:600}
 .ph{background:#DFE3E8;display:flex;align-items:flex-end;padding:22px;position:relative}
 .ph img{position:absolute;left:50%;top:44%;width:28%;transform:translate(-50%,-50%);opacity:.9}
 .ph span{font-size:14px;color:var(--mute)}
-.pic{object-fit:cover}
+.pic{object-fit:cover;height:auto;background:#DFE3E8}
 .pt{grid-row:1/3}
 .fd-h{grid-column:6/12;grid-row:1;align-self:end;margin-bottom:30px}
 .lt{grid-column:6/12;grid-row:2;align-self:start}
@@ -639,7 +639,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
 <!-- 7. FONDATEUR -->
 <section id="fondateur" aria-labelledby="h-fd"><div class="wrap g">
   <div class="fd-top">
-    <div class="pt"><div class="ph" role="img" aria-label="Emplacement de la photo de Djibril El Mellah, fondateur"><img src="/assets/mellah-icon.svg" alt="" width="80" height="80"><span>Djibril El Mellah, fondateur</span></div></div>
+    <div class="pt"><img class="pic" src="/assets/djibril.webp" srcset="/assets/djibril-300.webp 300w, /assets/djibril.webp 900w" sizes="(max-width:760px) 118px, 33vw" alt="Djibril El Mellah, fondateur de Mellah Group" width="900" height="1200" loading="lazy"></div>
     <h2 id="h-fd" class="fd-h">Un interlocuteur direct, du premier échange à la mise en place.</h2>
   </div>
   <div class="lt">
