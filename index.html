@@ -22,6 +22,9 @@
 <link rel="icon" type="image/svg+xml" href="/assets/mellah-icon.svg">
 <link rel="apple-touch-icon" href="/assets/logo-512.png">
 <link rel="preload" href="/assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<!-- HORAIRES : affichés à 3 endroits de cette page. Pour les changer, chercher « HORAIRES » :
+     (1/3) fiche sous l'accueil, (2/3) coordonnées de la section contact, (3/3) "openingHours" ci-dessous (format Mo-Su 09:00-19:00).
+     Penser aussi à la fiche Google Business. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://mellahgroup.fr/#business","name":"Mellah Group","url":"https://mellahgroup.fr/","logo":"https://mellahgroup.fr/assets/logo-512.png","image":"https://mellahgroup.fr/assets/og-image.jpg","telephone":"+33759547163","email":"djibril.mellahgroup@gmail.com","founder":{"@type":"Person","name":"Djibril El-Mellah"},"description":"Accompagnement des entreprises de nettoyage d'Île-de-France : recherche de nouveaux clients et prospection, devis et relances, plannings, absences et remplacements d'agents, suivi des interventions.","areaServed":{"@type":"AdministrativeArea","name":"Île-de-France"},"openingHours":"Mo-Su 09:00-19:00","sameAs":["https://www.linkedin.com/company/mellah-group/","https://www.linkedin.com/in/djibril-el-mellah-899078392"],"knowsAbout":["prospection commerciale pour entreprises de nettoyage","devis de nettoyage","relances de devis","planning des agents de nettoyage","remplacement d'agents absents","suivi des interventions"],"serviceType":"Accompagnement des entreprises de nettoyage","hasOfferCatalog":{"@type":"OfferCatalog","name":"Domaines d'intervention","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Acquisition et développement commercial : recherche de prospects, campagnes de prospection, suivi et relances"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Devis et administratif : demandes de devis centralisées, devis préparés, relances"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Agents et plannings : plannings, absences, remplacements, SMS"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Suivi opérationnel : suivi des interventions, centralisation, tableaux de bord"}}]}},{"@type":"WebSite","@id":"https://mellahgroup.fr/#website","url":"https://mellahgroup.fr/","name":"Mellah Group","inLanguage":"fr-FR","publisher":{"@id":"https://mellahgroup.fr/#business"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"À quels types d'entreprises s'adresse Mellah Group ?","acceptedAnswer":{"@type":"Answer","text":"Aux entreprises de nettoyage et de propreté d'Île-de-France, en priorité les PME de 10 à 150 salariés : entretien de bureaux, copropriétés, hôtels, commerces. Si votre entreprise est plus petite ou plus grande, le premier échange permet de voir si l'accompagnement a du sens pour vous."}},{"@type":"Question","name":"Comment se déroule le premier échange ?","acceptedAnswer":{"@type":"Answer","text":"Un appel de 15 à 20 minutes, par téléphone ou en visio. Vous expliquez comment fonctionne votre entreprise et ce qui vous prend du temps. C'est gratuit et sans engagement."}},{"@type":"Question","name":"Les solutions sont-elles personnalisées ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Rien n'est activé par défaut : chaque mise en place part de vos outils, de vos prix et de votre façon de travailler."}},{"@type":"Question","name":"Faut-il déjà utiliser des outils numériques ?","acceptedAnswer":{"@type":"Answer","text":"Non. Beaucoup d'entreprises travaillent avec Excel, WhatsApp et du papier. On part de là. Vos agents n'ont aucune application à installer."}},{"@type":"Question","name":"Combien coûte un accompagnement ?","acceptedAnswer":{"@type":"Answer","text":"Le prix dépend de ce qui est mis en place et de la taille de votre entreprise. Vous recevez une proposition écrite et chiffrée après le premier échange, avant tout engagement."}},{"@type":"Question","name":"Combien de temps faut-il pour mettre en place une solution ?","acceptedAnswer":{"@type":"Answer","text":"Cela dépend de ce qui est mis en place et des informations à rassembler. Le délai est indiqué dans la proposition écrite, et on commence par ce qui vous fait perdre le plus de temps."}},{"@type":"Question","name":"Peut-on travailler avec Mellah Group à distance ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La plupart des échanges se font par téléphone ou en visio. Un rendez-vous sur place reste possible en Île-de-France."}}]}]}</script>
 <style>
 /* DIRECTION ARTISTIQUE — Mellah Group
@@ -236,6 +239,8 @@ header.sc{border-color:var(--rule)}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;margin-top:24px;align-items:start}
 .cap h3{font-size:18px;margin-bottom:6px}
 .cap p{color:var(--mute);font-size:15.5px;max-width:34em}
+.cap .rl{margin-top:12px;font-size:14.5px;line-height:1.5;color:var(--ink);padding-left:12px;border-left:2px solid var(--sky)}
+.cap .rl b{font-weight:600;color:var(--navy)}
 .cap small{font-size:13px;color:var(--mute);white-space:nowrap;padding:3px 9px;border:1px solid var(--rule-2);border-radius:20px}
 .dmh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding-bottom:13px;border-bottom:1px solid var(--rule);margin-bottom:4px}
 .dmh b{font-weight:600;color:var(--navy);font-size:16px}.dmh small{color:var(--mute);display:block;font-size:13px}
@@ -288,6 +293,15 @@ header.sc{border-color:var(--rule)}
   .ex-b{flex-direction:column;font-size:15.5px}
   .bars p{grid-template-columns:80px minmax(0,1fr) 24px}
 }
+
+/* CAS D'ACCOMPAGNEMENT (section masquée en commentaire dans le HTML, styles prêts) */
+#cas{padding:112px 0;border-top:1px solid var(--rule)}
+.cas-h{grid-column:1/8;margin-bottom:44px}
+.cas{grid-column:1/-1;border-top:1px solid var(--navy)}
+.cas div{display:grid;grid-template-columns:4fr 8fr;column-gap:28px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.cas dt{font-weight:600;color:var(--navy)}
+.cas dd{color:var(--ink);max-width:40em}
+@media(max-width:760px){#cas{padding:64px 0}.cas div{display:block}.cas dd{margin-top:6px}}
 
 /* 6. TÉMOIGNAGES : une voix mise en avant, deux voix en contrepoint, en serif (les voix humaines) */
 #avis{background:var(--white);padding:112px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -368,6 +382,11 @@ figcaption b{color:var(--ink);font-weight:600}
   .st5 li>*{grid-column:2}
 }
 
+.me-c{grid-column:1/-1;margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.2);display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.me-c span{color:rgba(255,255,255,.7);font-size:15px}
+.btn.inv{background:#fff;color:var(--navy)}.btn.inv:hover{background:var(--sky-l)}
+@media(max-width:760px){.me-c{margin-top:32px}.me-c .btn{width:100%}}
+.ct-alt{margin-top:14px;font-size:16px;color:var(--mute)}
 /* 9. QUESTIONS */
 #faq{padding:112px 0}
 .fq-l{grid-column:1/5}
@@ -474,7 +493,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
     <a class="btn" href="#audit">Échanger sur mon entreprise</a>
     <a class="lk" href="#solutions">Découvrir nos solutions</a>
   </div>
-  <p class="note">Premier échange gratuit et sans engagement, par téléphone ou en visio.</p>
+  <p class="note">Premier échange gratuit, par téléphone ou en visio : vous expliquez ce qui vous freine, vous repartez avec une première analyse de vos besoins.</p>
   <div class="axes">
     <div class="axe"><h2>Développer l'activité</h2><p>Recherche de prospects, campagnes de prospection, suivi des contacts et relances.</p></div>
     <div class="axe"><h2>Simplifier l'organisation</h2><p>Devis, plannings, absences et remplacements d'agents, suivi des interventions.</p></div>
@@ -491,7 +510,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
     <div><dt>Pour qui</dt><dd>Entreprises de nettoyage et de propreté, en priorité de 10 à 150 salariés</dd></div>
     <div><dt>Zone</dt><dd>Paris et Île-de-France (77, 78, 91, 92, 93, 94, 95)</dd></div>
     <div><dt>Interlocuteur</dt><dd>Djibril El Mellah, fondateur</dd></div>
-    <div><dt>Disponibilité</dt><dd>Tous les jours, de 9 h à 19 h</dd></div>
+    <!-- HORAIRES (1/3) --><div><dt>Horaires</dt><dd>Tous les jours, de 9 h à 19 h</dd></div>
     <div><dt>Premier échange</dt><dd>Gratuit, sans engagement</dd></div>
   </dl>
 </div></section>
@@ -565,7 +584,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
         <ul class="what">
           <li>Plannings envoyés à chaque agent par SMS ou WhatsApp, <em>sans application à installer</em></li>
           <li>Absences signalées directement à la bonne personne</li>
-          <li>Recherche de remplaçants facilitée : les agents disponibles sont prévenus en même temps, et vous voyez qui a répondu</li>
+          <li>Recherche de remplaçants facilitée : la proposition est envoyée aux agents disponibles, et l'affectation suit les règles de validation définies avec vous</li>
           <li>Notifications SMS et suivi des équipes</li>
         </ul>
       </div>
@@ -575,7 +594,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
     <div class="dom-b">
         <p class="why">Un client demande si le passage de mardi a bien eu lieu. La réponse existe, mais elle est dans un téléphone, un carnet ou la tête de quelqu'un.</p>
         <ul class="what">
-          <li>Suivi des interventions : quel site, quel agent, à quelle heure</li>
+          <li>Suivi des interventions : les agents signalent leur passage, vous voyez quel site a été fait, par qui et à quelle heure</li>
           <li>Informations réunies au même endroit au lieu d'être dispersées</li>
           <li>Suivi des tâches à faire et de ce qui a été fait</li>
           <li>Tableau de bord pour garder une meilleure visibilité sur vos demandes, vos clients et vos interventions</li>
@@ -609,15 +628,15 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
         <div class="tot"><span>Total mensuel HT</span><span>1 240 €</span></div>
         <div class="acts" aria-hidden="true"><span>Modifier</span><span>Valider et envoyer</span></div>
       </div></div>
-      <div class="cap"><div><h3>Le devis est prêt, vous le validez</h3><p>Quand une demande arrive, le devis est préparé avec votre grille de prix et votre mise en page. Vous le relisez, vous ajustez si besoin, puis il part au client.</p></div><small>Données fictives</small></div>
+      <div class="cap"><div><h3>Le devis est prêt, vous le validez</h3><p>Quand une demande arrive, le devis est préparé avec votre grille de prix et votre mise en page. Vous le relisez, vous ajustez si besoin, puis il part au client.</p><p class="rl"><b>Défini avec vous :</b> la grille de prix, les cas où vous préférez faire une visite, et qui valide avant l'envoi.</p></div><small>Données fictives</small></div>
     </div>
     <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>
       <div class="stage"><div class="demo"><div class="mlh"><b>À :</b> Mme Durand, Cabinet Durand<br><b>Objet :</b> Votre devis pour l'entretien de vos locaux</div><div class="ml"><p>Bonjour Madame Durand,</p><p>Je reviens vers vous au sujet du devis envoyé la semaine dernière pour l'entretien de vos locaux. Avez-vous eu le temps de le regarder ?</p><p>Je reste disponible si vous souhaitez ajuster la fréquence ou les prestations.</p><p>Bonne journée,</p></div></div></div>
-      <div class="cap"><div><h3>Vos relances sont programmées et suivies</h3><p>Après le délai que vous choisissez, une relance part à votre nom, avec un texte que vous avez validé. Votre suivi montre qui a été relancé et qui a répondu.</p></div><small>Données fictives</small></div>
+      <div class="cap"><div><h3>Vos relances sont programmées et suivies</h3><p>Après le délai que vous choisissez, une relance part à votre nom, avec un texte que vous avez validé. Votre suivi montre qui a été relancé et qui a répondu.</p><p class="rl"><b>Défini avec vous :</b> le délai, le texte et le nombre de relances. Vous pouvez suspendre une relance à tout moment.</p></div><small>Données fictives</small></div>
     </div>
     <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden>
-      <div class="stage"><div class="demo"><div class="sms"><span class="tm">Mardi, 6 h 12</span><div class="bub out">Bonjour Sofia, un poste est disponible demain de 6 h à 9 h, résidence Les Tilleuls à Vincennes. Êtes-vous disponible ? Répondez OUI.</div><div class="bub in">OUI</div><div class="bub out">C'est noté, merci Sofia. Votre planning est mis à jour.</div></div></div></div>
-      <div class="cap"><div><h3>Facilitez la recherche d'un remplaçant</h3><p>Quand un agent signale son absence, les remplaçants disponibles reçoivent le même SMS. Vous voyez qui a répondu et vous confirmez le remplacement.</p></div><small>Données fictives</small></div>
+      <div class="stage"><div class="demo"><div class="sms"><span class="tm">Mardi, 6 h 12</span><div class="bub out">Bonjour Sofia, un poste est disponible demain de 6 h à 9 h, résidence Les Tilleuls à Vincennes. Êtes-vous disponible ? Répondez OUI.</div><div class="bub in">OUI</div><div class="bub out">Merci Sofia, c'est noté. Vous recevez une confirmation dès que le remplacement est validé.</div><span class="tm">6 h 20</span><div class="bub out">C'est confirmé : demain de 6 h à 9 h, résidence Les Tilleuls. Merci !</div></div></div></div>
+      <div class="cap"><div><h3>Facilitez la recherche d'un remplaçant</h3><p>Quand un agent signale son absence, la proposition part par SMS aux agents disponibles. Vous voyez qui a répondu. L'affectation suit les règles de validation de votre entreprise.</p><p class="rl"><b>Défini avec vous :</b> qui reçoit la proposition, qui valide l'affectation (vous ou un responsable), et ce qui se passe si personne ne répond.</p></div><small>Données fictives</small></div>
     </div>
     <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" tabindex="0" hidden>
       <div class="stage"><div class="demo"><table class="tb"><caption class="sr">Suivi des devis envoyés</caption><thead><tr><th scope="col">Prospect</th><th scope="col" class="hide">Devis envoyé</th><th scope="col">Statut</th></tr></thead><tbody>
@@ -626,7 +645,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
         <tr><td>Agence Martin Immobilier</td><td class="hide">8 mars</td><td><span class="st a">Envoyé</span></td></tr>
         <tr><td>Hôtel du Parc</td><td class="hide">10 mars</td><td><span class="st b">Relancé</span></td></tr>
       </tbody></table></div></div>
-      <div class="cap"><div><h3>Une meilleure visibilité sur vos prospects</h3><p>Envoyé, relancé, signé : vous savez qui rappeler sans fouiller dans vos mails.</p></div><small>Données fictives</small></div>
+      <div class="cap"><div><h3>Une meilleure visibilité sur vos prospects</h3><p>Envoyé, relancé, signé : vous savez qui rappeler sans fouiller dans vos mails. Les envois et relances se notent seuls, la signature c'est vous qui l'indiquez.</p><p class="rl"><b>Défini avec vous :</b> les étapes de votre suivi et les informations à garder pour chaque prospect.</p></div><small>Données fictives</small></div>
     </div>
     <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" tabindex="0" hidden>
       <div class="stage"><div class="demo">
@@ -638,7 +657,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
           <p>Hôtel du Parc<i style="--w:58%"></i><em>7</em></p>
         </div>
       </div></div>
-      <div class="cap"><div><h3>L'activité en un coup d'œil</h3><p>Devis, absences, interventions : les chiffres qui comptent pour vous, réunis sur une seule page.</p></div><small>Données fictives</small></div>
+      <div class="cap"><div><h3>L'activité en un coup d'œil</h3><p>Devis, absences, interventions : les chiffres qui comptent pour vous, réunis sur une seule page. Ils reposent sur ce que vos agents et votre équipe renseignent au quotidien.</p><p class="rl"><b>Défini avec vous :</b> les indicateurs utiles, et ce que les agents signalent (heure de passage, photo de fin d'intervention).</p></div><small>Données fictives</small></div>
     </div>
     <div class="panel" role="tabpanel" id="p6" aria-labelledby="t6" tabindex="0" hidden>
       <div class="stage"><div class="demo"><table class="tb"><caption class="sr">Liste de prospects</caption><thead><tr><th scope="col">Entreprise</th><th scope="col">Besoin repéré</th></tr></thead><tbody>
@@ -646,16 +665,32 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
         <tr><td>Syndic de copropriété<small>Vincennes, 6 immeubles</small></td><td>Contrat d'entretien renouvelé en juin</td></tr>
         <tr><td>Agence immobilière<small>Saint-Mandé, 180 m²</small></td><td>Nouvelle agence, ouverture en mai</td></tr>
       </tbody></table></div></div>
-      <div class="cap"><div><h3>Des entreprises à contacter, avec le contexte</h3><p>Une liste ciblée selon vos critères, avec la raison de les contacter maintenant. C'est vous qui gardez la relation commerciale.</p></div><small>Données fictives</small></div>
+      <div class="cap"><div><h3>Des entreprises à contacter, avec le contexte</h3><p>Une liste ciblée, avec la raison de les contacter maintenant. Vous décidez qui contacter, et vous gardez la relation commerciale.</p><p class="rl"><b>Défini avec vous :</b> le type de clients recherchés, la zone, la taille des locaux et le volume de contacts.</p></div><small>Données fictives</small></div>
     </div>
   </div>
   <p class="ex-b">Vous voulez voir une vraie mise en place ? Une démonstration est possible pendant le premier échange. <a class="lk" href="#audit" data-msg="J'aimerais voir une démonstration.">Demander une démonstration</a></p>
 </div></section>
 
+<!-- CAS D'ACCOMPAGNEMENT : section prête, masquée tant qu'aucun cas réel n'est validé.
+     Pour la publier : remplacer chaque [crochet] par des informations réelles, validées par le client,
+     puis retirer les balises de commentaire autour de <section id="cas">. Ne rien inventer.
+<section id="cas" aria-labelledby="h-cas"><div class="wrap g">
+  <div class="cas-h"><h2 id="h-cas">Un accompagnement, du début à la fin.</h2><p class="intro">[Type d'entreprise], [nombre] agents, [département]. Client depuis [mois année].</p></div>
+  <dl class="cas">
+    <div><dt>La situation</dt><dd>[Ce que le gérant vivait au quotidien, avec ses mots.]</dd></div>
+    <div><dt>Les besoins identifiés</dt><dd>[Ce qui est ressorti du premier échange et de l'analyse.]</dd></div>
+    <div><dt>La solution proposée</dt><dd>[Ce qui a été proposé et pourquoi.]</dd></div>
+    <div><dt>Ce qui a été mis en place</dt><dd>[Outils, messages, règles de validation définies ensemble.]</dd></div>
+    <div><dt>Ce que ça a changé</dt><dd>[Bénéfices constatés par le client. Uniquement des faits vérifiables.]</dd></div>
+  </dl>
+</div></section>
+-->
+
 <!-- 6. TÉMOIGNAGES : retours de clients de Mellah Group (textes fournis par Djibril, 21 déc. 2026).
      Pour rendre un avis plus concret, compléter avec ce que le client a réellement dit :
      type d'entreprise et taille (ex. « entreprise de nettoyage de bureaux, 25 agents, Val-de-Marne »),
      ce qui a été mis en place, ce qui a changé. Ne rien ajouter qui n'ait pas été dit par le client.
+     Thèmes encore sans avis dédié : prospection, devis, gestion quotidienne. N'ajouter qu'un retour réel, écrit par le client.
      Format d'un avis : <figure><blockquote>« … »</blockquote><figcaption><b>Prénom N.</b>, contexte</figcaption></figure> -->
 <section id="avis" aria-labelledby="h-av"><div class="wrap g">
   <div class="av-h"><h2 id="h-av">Ce qu'en disent nos clients.</h2><p>Retours de gérants d'entreprises de nettoyage accompagnés par Mellah Group. Noms abrégés par discrétion.</p></div>
@@ -688,9 +723,10 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
     <li><h3>Premier échange</h3><p>Vous expliquez comment fonctionne votre entreprise et ce qui vous freine.</p><small>15 à 20 minutes, gratuit</small></li>
     <li><h3>Analyse</h3><p>On repère ce qui vous fait perdre le plus de temps ou de clients, et ce qui peut changer.</p></li>
     <li><h3>Proposition</h3><p>Vous recevez par écrit ce qui est proposé, le prix et le délai. Vous décidez à tête reposée.</p></li>
-    <li><h3>Mise en place</h3><p>Les outils sont configurés avec vos données, en commençant par le plus utile. On vérifie ensemble que tout fonctionne.</p></li>
+    <li><h3>Mise en place</h3><p>On fixe ensemble les règles (qui reçoit quoi, qui valide quoi), puis les outils sont configurés avec vos données. On vérifie que tout fonctionne avant de lancer.</p></li>
     <li><h3>Suivi</h3><p>Nouveaux agents, nouveaux sites, ajustements : on fait évoluer ce qui a été mis en place.</p></li>
   </ol>
+  <div class="me-c"><a class="btn inv" href="#audit">Commencer par un premier échange</a><span>Gratuit, 15 à 20 minutes, sans engagement.</span></div>
 </div></section>
 
 <!-- 9. QUESTIONS -->
@@ -705,7 +741,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
     <details class="q"><summary>Combien coûte un accompagnement ?</summary><p>Le prix dépend de ce qui est mis en place et de la taille de votre entreprise. Vous recevez une proposition écrite et chiffrée après le premier échange, avant tout engagement.</p></details>
     <details class="q"><summary>Combien de temps faut-il pour mettre en place une solution ?</summary><p>Cela dépend de ce qui est mis en place et des informations à rassembler. Le délai est indiqué dans la proposition écrite, et on commence par ce qui vous fait perdre le plus de temps.</p></details>
     <details class="q"><summary>Peut-on travailler avec Mellah Group à distance ?</summary><p>Oui. La plupart des échanges se font par téléphone ou en visio. Un rendez-vous sur place reste possible en Île-de-France.</p></details>
-    <details class="q"><summary>Est-ce que tout se fait sans moi ?</summary><p>Non, et ce n'est pas le but. Les tâches répétitives sont prises en charge, mais vous gardez la main sur ce qui compte : un devis peut être relu avant l'envoi, un remplacement vous est signalé.</p></details>
+    <details class="q"><summary>Est-ce que tout se fait sans moi ?</summary><p>Non, et ce n'est pas le but. Les règles sont définies avec vous au départ : qui reçoit quoi, à quel moment, et ce qui doit être validé par une personne. Un devis peut être relu avant l'envoi, un remplacement peut attendre votre accord. Les tâches répétitives sont prises en charge, les décisions restent les vôtres.</p></details>
   </div>
 </div></section>
 
@@ -713,7 +749,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
 <section id="audit" aria-labelledby="h-ct"><div class="wrap g">
   <div class="ct-l">
     <h2 id="h-ct">Parlons de votre entreprise.</h2>
-    <p>Laissez votre numéro, je vous rappelle moi-même pour convenir d'un premier échange. Vous pouvez aussi m'écrire directement sur WhatsApp.</p>
+    <p>Racontez-moi ce qui vous prend du temps ou ce qui freine votre développement. Je vous rappelle moi-même pour en parler 15 à 20 minutes. Vous repartez avec une première analyse de vos besoins, sans engagement.</p><p class="ct-alt">Vous préférez écrire ? <a class="lk wa-link" href="https://wa.me/33759547163?text=Bonjour%20Djibril%2C%20je%20dirige%20une%20entreprise%20de%20nettoyage%20et%20j%27aimerais%20%C3%A9changer%20sur%20mon%20entreprise." target="_blank" rel="noopener">Écrivez-moi sur WhatsApp</a></p>
   </div>
   <div class="ct-r">
     <form id="rdv-form" action="https://formspree.io/f/xeajvlen" method="POST" novalidate>
@@ -735,7 +771,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
         </div>
         <input type="hidden" name="sujets" id="f-suj">
       </fieldset>
-      <div><label for="f-msg">Un mot sur votre situation <small>(facultatif)</small></label><textarea id="f-msg" name="message" placeholder="Ex. : les remplacements du matin, trouver des contrats de bureaux…"></textarea></div>
+      <div><label for="f-msg">Ce qui vous freine aujourd'hui <small>(facultatif)</small></label><textarea id="f-msg" name="message" placeholder="Ex. : les remplacements du matin, trouver des contrats de bureaux…"></textarea></div>
       <input type="hidden" name="_subject" value="Mellah Group · demande d'échange (nettoyage)">
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Échanger sur mon entreprise</button>
@@ -748,7 +784,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
     <div><dt>WhatsApp</dt><dd><a class="wa-link" href="https://wa.me/33759547163?text=Bonjour%20Djibril%2C%20je%20dirige%20une%20entreprise%20de%20nettoyage%20et%20j%27aimerais%20%C3%A9changer%20sur%20mon%20entreprise." target="_blank" rel="noopener">Écrire sur WhatsApp</a></dd></div>
     <div><dt>Téléphone</dt><dd><a href="tel:+33759547163">07 59 54 71 63</a></dd></div>
     <div><dt>E-mail</dt><dd><a href="mailto:djibril.mellahgroup@gmail.com">djibril.mellahgroup@gmail.com</a></dd></div>
-    <div><dt>Horaires</dt><dd>Tous les jours, de 9 h à 19 h</dd></div>
+    <!-- HORAIRES (2/3) --><div><dt>Horaires</dt><dd>Tous les jours, de 9 h à 19 h</dd></div>
     <div><dt>Zone</dt><dd>Paris et Île-de-France</dd></div>
   </dl>
 </div></section>
