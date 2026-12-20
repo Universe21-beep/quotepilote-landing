@@ -123,6 +123,16 @@ header.sc{border-color:var(--rule)}
   .axe p{font-size:16.5px}
 }
 
+.who{display:none}
+@media(min-width:1001px){
+  .hero h1{grid-row:1}
+  .who{display:flex;grid-column:1/6;grid-row:2/5;align-self:end;align-items:flex-end;gap:18px;margin-bottom:4px}
+  .who img{width:108px;height:144px;object-fit:cover;flex:none;background:#DFE3E8}
+  .who p{font-size:15px;line-height:1.5;color:var(--mute);max-width:19em;padding-left:18px;border-left:1px solid var(--rule-2)}
+  .who b{display:block;color:var(--navy);font-weight:600;font-size:15.5px;margin-bottom:2px}
+  .hero .lead{grid-row:2}.hero .act{grid-row:3}.hero .note{grid-row:4}.axes{grid-row:5}
+}
+
 /* 2. CRÉDIBILITÉ : une affirmation à gauche, une fiche d'identité à droite */
 .proof{background:var(--white);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:64px 0}
 .proof .p1{grid-column:1/7}
@@ -454,6 +464,7 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.72);padding:60px 0 46px;
 <!-- 1. ACCUEIL -->
 <section class="hero" aria-labelledby="h-hero"><div class="wrap g">
   <h1 id="h-hero"><span class="a">Développez votre entreprise de nettoyage.</span><span class="b">Simplifiez tout le reste.</span></h1>
+  <div class="who"><img src="/assets/djibril-300.webp" alt="" width="300" height="400"><p><b>Djibril El Mellah</b>Fondateur. Vous échangez directement avec moi, du premier appel à la mise en place.</p></div>
   <p class="lead">Mellah Group accompagne les dirigeants d'entreprises de nettoyage en Île-de-France : trouver de nouveaux clients d'un côté, alléger les devis, les plannings et la gestion des agents de l'autre.</p>
   <div class="act">
     <a class="btn" href="#audit">Échanger sur mon entreprise</a>
