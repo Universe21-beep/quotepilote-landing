@@ -5,7 +5,7 @@
 ## Domaines d'intervention (chaque mise en place est configurée sur mesure)
 - Acquisition et développement commercial : recherche de prospects selon les critères de l'entreprise, repérage d'entreprises susceptibles de chercher un prestataire, campagnes de prospection, suivi des contacts et relances.
 - Devis et administratif : demandes de devis centralisées, devis préparés avec la grille de prix de l'entreprise et relus par le gérant avant l'envoi, relances des devis sans réponse.
-- Agents et plannings : plannings envoyés par SMS ou WhatsApp, absences signalées, recherche de remplaçants (le premier qui confirme est retenu), notifications. Aucune application à installer pour les agents.
+- Agents et plannings : plannings envoyés par SMS ou WhatsApp, absences signalées, aide à la recherche de remplaçants (les agents disponibles sont prévenus en même temps), notifications. Aucune application à installer pour les agents.
 - Suivi opérationnel : suivi des interventions, informations centralisées, suivi des tâches, tableau de bord.
 
 ## Pour qui
