@@ -1,13 +1,9 @@
-@font-face{font-family:'Inter';src:url('fonts/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Fraunces';src:url('fonts/fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Manrope';src:url('fonts/manrope-500.woff2') format('woff2');font-weight:400 500;font-display:swap}
-@font-face{font-family:'Manrope';src:url('fonts/manrope-700.woff2') format('woff2');font-weight:600 700;font-display:swap}
-@font-face{font-family:'Manrope';src:url('fonts/manrope-800.woff2') format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url('fonts/schibsted-grotesk.woff2') format('woff2');font-weight:400 900;font-display:swap}
 :root{
-  --bg:#F7F6F2;--surface:#FFFFFF;--ink:#1F2A27;--ink-2:#3E4A46;--muted:#5E6A66;--line:#E3E6E1;
+  --bg:#F3F4F1;--surface:#FFFFFF;--ink:#1F2A27;--ink-2:#3E4A46;--muted:#5E6A66;--line:#E3E6E1;
   --brand:#14284B;--brand-2:#2D5BA8;--mint:#E9EFF8;--mint-2:#B7C8E6;--glow:#8FB3EA;--danger:#B42318;
   --radius:14px;--shadow:0 1px 2px rgba(20,40,75,.05),0 12px 32px -12px rgba(20,40,75,.22);
-  color-scheme:light;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  color-scheme:light;--serif:'Schibsted Grotesk',system-ui,sans-serif;--sans:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -15,10 +11,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16p
 a{color:inherit;text-decoration:none}
 img,video,svg{max-width:100%;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-h1,h2{font-family:var(--serif);font-weight:400;}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em}
 h3{font-family:var(--sans);font-weight:600}
 h1,h2,h3{letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
-h1 em,h2 em{font-style:italic;font-weight:400;color:var(--brand-2)}
+h1 em,h2 em{font-style:normal;color:inherit}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-2)}
 .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand-2);flex:none}
 section{padding:96px 0}
@@ -297,4 +293,4 @@ footer.foot .foot-res{margin-bottom:18px}
 footer.foot .foot-res nav{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center}
 footer.foot .foot-res-title{font-weight:600;color:var(--ink-2)}
 
-h1,h2,.logo{letter-spacing:-.015em}h1,h2{font-weight:400}h3{font-weight:600}.logo{font-weight:400}
+h1,h2,.logo{letter-spacing:-.015em}h1,h2{font-weight:600;letter-spacing:-.022em}h3{font-weight:600}.logo{font-weight:700}

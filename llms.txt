@@ -1,21 +1,20 @@
 # Mellah Group
 
-> Mellah Group crée des automatisations sur mesure pour les entreprises de nettoyage d'Île-de-France (PME de 10 à 150 salariés). Fondateur et interlocuteur unique : Djibril El-Mellah. Quotepilote est une ancienne marque de Mellah Group (ce n'est pas le logiciel américain « QuotePilot »).
+> Mellah Group accompagne les entreprises de nettoyage d'Île-de-France (en priorité les PME de 10 à 150 salariés) dans leur développement commercial et l'organisation de leur activité. Fondateur et interlocuteur direct : Djibril El-Mellah. Plus de 50 gérants du secteur ont été interrogés avant la création de l'offre. Quotepilote est une ancienne marque de Mellah Group (ce n'est pas le logiciel américain « QuotePilot »).
 
-## Ce que fait Mellah Group
-- Devis préparés avec les prix de l'entreprise, validés en un clic par le gérant avant l'envoi, puis relancés automatiquement à J+7 et J+14.
-- Planning envoyé chaque jour à chaque agent par SMS, avec confirmation et relance des non-réponses.
-- Remplacement des agents absents : l'absence est signalée par SMS, les remplaçants disponibles sont prévenus, le premier qui répond OUI prend le poste.
-- Suivi des interventions : photos, heures d'arrivée, rapports envoyés au client.
-- Toute autre tâche répétitive, sur mesure, en s'ajoutant aux outils existants (Excel, WhatsApp, logiciel métier). Rien à installer pour les agents.
+## Domaines d'intervention (chaque mise en place est configurée sur mesure)
+- Acquisition et développement commercial : recherche de prospects selon les critères de l'entreprise, repérage d'entreprises susceptibles de chercher un prestataire, campagnes de prospection, suivi des contacts et relances.
+- Devis et administratif : demandes de devis centralisées, devis préparés avec la grille de prix de l'entreprise et relus par le gérant avant l'envoi, relances des devis sans réponse.
+- Agents et plannings : plannings envoyés par SMS ou WhatsApp, absences signalées, recherche de remplaçants (le premier qui confirme est retenu), notifications. Aucune application à installer pour les agents.
+- Suivi opérationnel : suivi des interventions, informations centralisées, suivi des tâches, tableau de bord.
 
 ## Pour qui
 Gérants d'entreprises de nettoyage et de propreté en Île-de-France (Paris, 77, 78, 91, 92, 93, 94, 95) : bureaux, copropriétés, hôtels, collectivités.
 
 ## Prix et contact
-Mise en place puis abonnement mensuel, prix donné par écrit après un audit gratuit de 15 minutes.
+Prix selon ce qui est mis en place et la taille de l'entreprise, donné par écrit après un premier échange gratuit (15 à 20 minutes, téléphone ou visio).
 - Site : https://mellahgroup.fr
-- Audit gratuit : https://mellahgroup.fr/#audit
+- Premier échange gratuit : https://mellahgroup.fr/#audit
 - Téléphone : 07 59 54 71 63
 - Email : djibril.mellahgroup@gmail.com
 
