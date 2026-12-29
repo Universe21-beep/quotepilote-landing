@@ -2,23 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://mellahgroup.fr/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://mellahgroup.fr/guides</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://mellahgroup.fr/automatiser-entreprise-nettoyage</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://mellahgroup.fr/facturer-heures-nettoyage</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://mellahgroup.fr/relancer-devis-nettoyage</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://mellahgroup.fr/facture-electronique-nettoyage</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://mellahgroup.fr/preparer-paie-nettoyage</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://mellahgroup.fr/remplacer-agent-absent-nettoyage</loc>
     <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mellahgroup.fr/heures-complementaires-nettoyage</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://mellahgroup.fr/envoyer-planning-agents-nettoyage</loc>
@@ -29,12 +37,20 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://mellahgroup.fr/logiciel-planning-ou-sur-mesure-nettoyage</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://mellahgroup.fr/reprise-personnel-nettoyage-article-7</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
-    <loc>https://mellahgroup.fr/choisir-logiciel-devis-nettoyage</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://mellahgroup.fr/litige-client-nettoyage</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://mellahgroup.fr/controle-qualite-nettoyage</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://mellahgroup.fr/nettoyage-fin-de-chantier</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://mellahgroup.fr/modele-devis-nettoyage</loc>
@@ -49,7 +65,27 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://mellahgroup.fr/relancer-devis-nettoyage</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mellahgroup.fr/trouver-clients-nettoyage</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://mellahgroup.fr/repondre-appel-offres-nettoyage</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mellahgroup.fr/automatiser-entreprise-nettoyage</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mellahgroup.fr/logiciel-planning-ou-sur-mesure-nettoyage</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://mellahgroup.fr/choisir-logiciel-devis-nettoyage</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>

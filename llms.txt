@@ -20,14 +20,23 @@ Prix selon ce qui est mis en place et la taille de l'entreprise, donné par écr
 
 ## Guides
 - https://mellahgroup.fr/guides (sommaire)
-- https://mellahgroup.fr/automatiser-entreprise-nettoyage
-- https://mellahgroup.fr/relancer-devis-nettoyage
-- https://mellahgroup.fr/remplacer-agent-absent-nettoyage
-- https://mellahgroup.fr/envoyer-planning-agents-nettoyage
-- https://mellahgroup.fr/planning-nettoyage-hotel
-- https://mellahgroup.fr/logiciel-planning-ou-sur-mesure-nettoyage
-- https://mellahgroup.fr/choisir-logiciel-devis-nettoyage
-- https://mellahgroup.fr/modele-devis-nettoyage
-- https://mellahgroup.fr/calculer-prix-devis-nettoyage
-- https://mellahgroup.fr/devis-nettoyage-bureaux
-- https://mellahgroup.fr/repondre-appel-offres-nettoyage
+- [Des heures sur papier à la facture : ne plus y passer ses soirées](https://mellahgroup.fr/facturer-heures-nettoyage)
+- [Facture électronique : ce qu'une entreprise de nettoyage doit faire avant septembre 2027](https://mellahgroup.fr/facture-electronique-nettoyage)
+- [Paie et DSN en nettoyage : envoyer les bonnes heures du premier coup](https://mellahgroup.fr/preparer-paie-nettoyage)
+- [Agent absent à 6 h : comment le remplacer sans passer 15 appels](https://mellahgroup.fr/remplacer-agent-absent-nettoyage)
+- [Donner des heures en plus à un agent à temps partiel : les règles à connaître](https://mellahgroup.fr/heures-complementaires-nettoyage)
+- [Envoyer le planning aux agents de nettoyage : SMS, application ou WhatsApp ?](https://mellahgroup.fr/envoyer-planning-agents-nettoyage)
+- [Nettoyage en hôtel : adapter le planning des agents au remplissage](https://mellahgroup.fr/planning-nettoyage-hotel)
+- [Reprise du personnel en nettoyage : l'article 7 expliqué simplement](https://mellahgroup.fr/reprise-personnel-nettoyage-article-7)
+- [« Vos équipes ne sont pas passées » : répondre à un litige client avec des preuves](https://mellahgroup.fr/litige-client-nettoyage)
+- [Contrôler 50 sites sans passer sa semaine sur la route](https://mellahgroup.fr/controle-qualite-nettoyage)
+- [Nettoyage de fin de chantier : ne plus revenir trois fois gratuitement](https://mellahgroup.fr/nettoyage-fin-de-chantier)
+- [Modèle de devis de nettoyage : exemple complet et mentions à faire figurer](https://mellahgroup.fr/modele-devis-nettoyage)
+- [Comment calculer le prix d'un devis de nettoyage, étape par étape](https://mellahgroup.fr/calculer-prix-devis-nettoyage)
+- [Devis de nettoyage de bureaux : quand faut-il se déplacer ?](https://mellahgroup.fr/devis-nettoyage-bureaux)
+- [Relancer un devis de nettoyage : quand et quoi écrire](https://mellahgroup.fr/relancer-devis-nettoyage)
+- [Trouver des clients en nettoyage : les 6 canaux qui valent votre temps](https://mellahgroup.fr/trouver-clients-nettoyage)
+- [Répondre à un appel d'offres de nettoyage : choisir les bons marchés et préparer un dossier solide](https://mellahgroup.fr/repondre-appel-offres-nettoyage)
+- [Automatiser son entreprise de nettoyage : par quoi commencer ?](https://mellahgroup.fr/automatiser-entreprise-nettoyage)
+- [Logiciel de planning ou automatisation sur mesure : que choisir pour une entreprise de nettoyage ?](https://mellahgroup.fr/logiciel-planning-ou-sur-mesure-nettoyage)
+- [Quel logiciel de devis choisir pour une entreprise de nettoyage ?](https://mellahgroup.fr/choisir-logiciel-devis-nettoyage)

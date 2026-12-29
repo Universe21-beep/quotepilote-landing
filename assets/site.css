@@ -294,3 +294,11 @@ footer.foot .foot-res nav{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:c
 footer.foot .foot-res-title{font-weight:600;color:var(--ink-2)}
 
 h1,h2,.logo{letter-spacing:-.015em}h1,h2{font-weight:600;letter-spacing:-.022em}h3{font-weight:600}.logo{font-weight:700}
+
+.article-page .guide-list{list-style:none;padding:0;margin:0 0 8px}
+.article-page .guide-list li{padding:16px 0;border-top:1px solid var(--line);margin:0}
+.article-page .guide-list a{display:block;font-weight:600;font-size:17px;color:var(--brand);text-decoration:none}
+.article-page .guide-list a:hover{color:var(--brand-2);text-decoration:underline}
+.article-page .guide-list span{display:block;margin-top:4px;color:var(--muted)}
+.article-page blockquote{background:var(--mint);border-radius:12px;padding:16px 18px;margin:14px 0}
+.article-page blockquote p{margin:0;color:var(--brand)}
