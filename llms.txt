@@ -1,6 +1,6 @@
 # Mellah Group
 
-> Mellah Group crée des outils sur mesure pour les entreprises de nettoyage d'Île-de-France (en priorité les PME de 10 à 150 salariés) : planning des agents, absences et remplacements, devis et relances, suivi des sites. Fondateur et interlocuteur direct : Djibril El-Mellah. Plus de 50 gérants du secteur ont été interrogés avant la création de l'offre. Quotepilote est une ancienne marque de Mellah Group (ce n'est pas le logiciel américain « QuotePilot »).
+> Mellah Group crée des logiciels sur mesure pour les entreprises de nettoyage d'Île-de-France (en priorité les PME de 10 à 150 salariés) : planning des agents, absences et remplacements, devis et relances, suivi des sites. Fondateur et interlocuteur direct : Djibril El-Mellah. Plus de 50 gérants du secteur ont été interrogés avant la création de l'offre. Quotepilote est une ancienne marque de Mellah Group (ce n'est pas le logiciel américain « QuotePilot »).
 
 ## Domaines d'intervention (chaque mise en place est configurée sur mesure)
 - Devis et administratif : demandes de devis centralisées, devis préparés avec la grille de prix de l'entreprise et relus par le gérant avant l'envoi, relances des devis sans réponse.
